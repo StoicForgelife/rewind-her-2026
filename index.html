@@ -241,6 +241,68 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
  .butterflies{display:none}
 }
+
+/* Consistent black editorial art direction across all story spreads */
+.spread,.spread.paper-alt,.spread.blue-page,.spread.orange-page,.spread.dark-page{
+ background:var(--black)!important;color:#fff!important;
+ --page-accent:var(--coral);--page-accent-2:var(--lime);
+}
+.spread.blue-page{--page-accent:#698cff;--page-accent-2:var(--lime)}
+.spread.orange-page{--page-accent:#ff634f;--page-accent-2:#ffc36b}
+.spread.dark-page{--page-accent:var(--lime);--page-accent-2:var(--coral)}
+.spread .section-no{color:var(--page-accent-2)!important}
+.spread .copy h2{color:#fff!important}
+.spread .copy h2 em{color:var(--page-accent)!important}
+.spread .copy p{color:#f0f1f5!important}
+.spread .copy .pull{color:var(--page-accent-2)!important}
+.honourable{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;margin-top:2px;padding:8px 11px;border:1px solid var(--lime);color:var(--lime);font:500 10px "DM Mono";letter-spacing:.1em}
+.honourable span{font:italic 600 20px "Cormorant Garamond";letter-spacing:0;color:#fff}
+.collage{
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ grid-template-rows:repeat(3,minmax(0,1fr))!important;
+ grid-auto-flow:dense!important;
+ gap:4px!important;
+}
+.collage .photo{grid-column:span 1!important;grid-row:span 1!important;overflow:hidden}
+.collage .photo.is-landscape{grid-column:span 2!important;grid-row:span 1!important}
+.collage .photo.is-portrait{grid-column:span 1!important;grid-row:span 2!important}
+.collage .photo.is-square{grid-column:span 1!important;grid-row:span 1!important}
+.collage .photo img{
+ width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+ object-fit:cover!important;object-position:center!important;
+ border:2px solid rgba(255,255,255,.94)!important;
+ background:transparent!important;box-shadow:0 7px 18px #0005!important;
+}
+.end-layout{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,3.4vw,52px)}
+.end-collage{width:100%;height:min(76vh,600px);min-height:0;display:grid;grid-template-columns:1fr;grid-template-rows:1fr 1fr;gap:6px;align-self:center}
+.end-shot{margin:0;min-width:0;min-height:0;overflow:hidden;background:#0d111a;border:1px solid #ffffff50}
+.end-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.end-copy{max-width:690px}
+.end .section-no{color:var(--lime)}
+.end h2{color:#fff}
+.end h2 em{color:var(--coral)}
+.end p{color:#f4f3ef}
+.end .sign{color:var(--lime)}
+/* On the cover, the music may autoplay where the browser allows it. If it blocks autoplay,
+   the first tap on the cover starts the track and leaves the cover visible. */
+@media(max-width:760px){
+ .collage{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(4,minmax(0,1fr))!important;gap:3px!important}
+ .collage .photo.is-landscape{grid-column:span 2!important;grid-row:span 1!important}
+ .collage .photo.is-portrait{grid-column:span 1!important;grid-row:span 2!important}
+ .end-layout{grid-template-columns:.88fr 1.12fr;gap:9px}
+ .end-collage{height:57vh;gap:4px}
+ .end-copy{max-height:100%;overflow:hidden}
+ .end p{font-size:clamp(12px,3.2vw,15px);line-height:1.24}
+ .end h2{font-size:clamp(43px,11vw,70px)}
+ .honourable{font-size:8px;padding:6px 8px}
+ .honourable span{font-size:17px}
+}
+@media(max-width:390px){
+ .end-layout{grid-template-columns:.82fr 1.18fr}
+ .end p{font-size:11px}
+ .end .sign{font-size:19px}
+}
+
 </style>
 </head>
 <body>
@@ -290,7 +352,7 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
   <p>Then Ganpati lights, pandals, photos, that long hand-in-hand walk, a little drizzle, vada pav, the mall, pizza, donuts and tea on the way home.</p>
   <div class="pull">If a day could feel like a favourite song, it was that one.</div>
  </div>
- <div class="collage collage-september" data-photos="1349080696,1389132060,1940069539,293040131,562363471"></div>
+ <div class="collage collage-september" data-photos="1349080696,293040131,869463926,2142200385,1526741508"></div>
 </section>
 
 <section class="page spread dark-page" data-title="Every version of Pihu">
@@ -299,9 +361,10 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
   <h2>One girl.<br><em>Every mood.</em></h2>
   <p>Childish one minute, bossy the next. Dramatic, moody, caring, emotional, chaotic, shy, quietly confident. I have seen so many versions of you, and every one feels like my person.</p>
   <p>Formerly Panda. Currently Eepy Cat. Professional sleeper. Occasional menace. Unfairly pretty without even trying.</p>
+  <div class="honourable">HONOURABLE MENTION <span>“ONE DOSA ONLY.”</span></div>
   <div class="pull">You never have to be just one version of yourself with me.</div>
  </div>
- <div class="collage collage-moods" data-photos="1015303318,1103120490,1216146503,1612574934,294607750,422079527,835784512,972276770"></div>
+ <div class="collage collage-moods" data-photos="1015303318,1103120490,1216146503,422079527,835784512,972276770"></div>
 </section>
 
 <section class="page formula" data-title="The Pihu formula">
@@ -324,7 +387,7 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
     </div>
    </div>
    <button class="solve" id="solve" aria-expanded="false">Solve the equation ↗</button>
-   <div class="honour" style="margin-top:20px">Honourable mention: “One dosa only.”</div>
+   
   </div>
  </div>
  <div class="solution" id="solution" aria-hidden="true">
@@ -363,7 +426,10 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
 
 <section class="page end" data-title="The part that stays">
  <div class="end-layout">
-  <figure class="end-photo"><img src="assets/Snapchat-1062836070.jpg" alt="A favourite shared moment"></figure>
+  <div class="end-collage" aria-label="Three favourite photographs of us">
+   <figure class="end-shot"><img src="assets/Snapchat-1385220478.jpg" alt="Vaibhav and Pihu sharing a quiet, playful moment"></figure>
+   <figure class="end-shot"><img src="assets/Snapchat-869463926.jpg" alt="Vaibhav and Pihu together at the Ganpati celebration"></figure>
+  </div>
   <div class="end-copy">
    <div class="section-no">08 / THE PART THAT STAYS</div>
    <h2>Still my<br>favourite.<em>And it's still you.</em></h2>
@@ -380,7 +446,7 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
  <button id="back" disabled>← Previous</button><span class="hint" id="hint">BEGIN</span><button class="next" id="next">Start reading →</button>
 </nav>
 <div class="music"><button id="toggle" aria-label="Play or pause soundtrack" title="Play or pause soundtrack">▶</button></div>
-<audio id="track" loop preload="none" playsinline><source src="Lana%20Del%20Rey%20-%20Brooklyn%20Baby%20(Instrumental).mp3" type="audio/mpeg"></audio>
+<audio id="track" loop preload="auto" autoplay playsinline><source src="Lana%20Del%20Rey%20-%20Brooklyn%20Baby%20(Instrumental).mp3" type="audio/mpeg"></audio>
 </div>
 <div class="butterflies" aria-hidden="true"><span>🦋</span><span>🦋</span><span>🦋</span><span>🦋</span></div>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer"><button id="closeLightbox">Close ×</button><img id="large" alt="A saved memory"></div>
@@ -425,8 +491,16 @@ document.querySelectorAll(".collage").forEach(gallery=>{
   const img=document.createElement("img");
   img.src="assets/Snapchat-"+id+".jpg";img.alt=imageAlt[id]||"A memory together";
   img.loading="eager";img.decoding="async";
+  const setOrientation=()=>{
+   if(!img.naturalWidth||!img.naturalHeight)return;
+   const ratio=img.naturalWidth/img.naturalHeight;
+   figure.classList.remove("is-landscape","is-portrait","is-square");
+   figure.classList.add(ratio>1.2?"is-landscape":ratio<.82?"is-portrait":"is-square");
+  };
+  img.addEventListener("load",setOrientation,{once:true});
   img.onerror=()=>figure.remove();
   figure.append(img);
+  if(img.complete)setOrientation();
   figure.addEventListener("click",()=>{document.getElementById("large").src=img.currentSrc||img.src;document.getElementById("lightbox").classList.add("open")});
   gallery.append(figure);
  });
@@ -451,7 +525,14 @@ function show(n){
  window.setTimeout(()=>{changing=false},300);
 }
 function advance(){show(index===pages.length-1?0:index+1)}
-document.getElementById("enter").addEventListener("click",()=>{show(1);playMusic()});
+const enterButton=document.getElementById("enter");
+enterButton.addEventListener("click",async()=>{
+ if(track.paused){
+  const started=await playMusic();
+  if(started){enterButton.textContent="Now open the book ↗";return;}
+ }
+ show(1);
+});
 back.addEventListener("click",()=>show(index-1));
 next.addEventListener("click",advance);
 document.addEventListener("keydown",e=>{
@@ -460,7 +541,8 @@ document.addEventListener("keydown",e=>{
  if(e.key==="Escape"){document.getElementById("lightbox").classList.remove("open");closeSolution()}
 });
 const track=document.getElementById("track"),toggle=document.getElementById("toggle");
-async function playMusic(){try{await track.play();toggle.textContent="Ⅱ"}catch(e){toggle.textContent="▶"}}
+async function playMusic(){try{await track.play();toggle.textContent="Ⅱ";return true}catch(e){toggle.textContent="▶";return false}}
+window.addEventListener("load",()=>{playMusic()}, {once:true});
 toggle.addEventListener("click",()=>{if(track.paused)playMusic();else{track.pause();toggle.textContent="▶"}});
 const lb=document.getElementById("lightbox");
 document.getElementById("closeLightbox").addEventListener("click",()=>lb.classList.remove("open"));
