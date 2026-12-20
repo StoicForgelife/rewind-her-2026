@@ -700,7 +700,7 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
   <p>Your free-time schedule is basically reels, talking to me, finding something good to eat, and sleeping like it's a competitive sport. And whether you're all dressed up or just being yourself, you never need to try hard to be beautiful.</p>
   <div class="pull">A little Doja confidence, a little Lana daydream — and every version unmistakably you.</div>
  </div>
- <div class="collage collage-note" data-photos="12541426,1658333250,1046483623,1573743626"></div>
+ <div class="collage collage-frequency" data-photos="12541426,1658333250,1046483623,1573743626"></div>
 </section>
 
 <section class="page formula" data-title="The Pihu formula">
@@ -901,11 +901,12 @@ function launchBirthdayButterflies(){
 
 function setGallerySizing(){
  const patterns={
-  "collage-note":[2,2,2],
+  "collage-note":[3,3],
+  "collage-frequency":[2,2],
   "collage-rhythm":[3,3],
-  "collage-september":[2,3],
-  "collage-moods":[3,3,2],
-  "collage-places":[2,2,2],
+  "collage-september":[3,2],
+  "collage-moods":[4,4],
+  "collage-places":[3,3],
   "collage-story":[3,3]
  };
  document.querySelectorAll(".collage").forEach(g=>{
