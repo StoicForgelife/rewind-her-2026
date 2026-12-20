@@ -318,6 +318,83 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
  .end .sign{font-size:20px;margin-top:8px}
 }
 
+
+/* FINAL POLISH — preserve full photo proportions and keep the cover line clear. */
+.cover-bottom{border-top:0!important;padding-top:0!important}
+.cover-main{padding-bottom:clamp(20px,3vh,34px)!important}
+.collage .photo img{
+ width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+ object-fit:contain!important;object-position:center!important;
+ background:transparent!important;border:2px solid rgba(255,255,255,.94)!important;
+ box-shadow:none!important;
+}
+.collage .photo{background:transparent!important}
+.page.active.birthday{display:flex!important}
+.birthday{
+ background:#07090d;color:white;display:flex;flex-direction:column;gap:clamp(7px,1.1vh,13px);
+ padding:clamp(10px,1.5vh,18px) clamp(16px,3.5vw,56px);
+}
+.birthday-top,.birthday-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;font:500 9px "DM Mono";letter-spacing:.15em;color:var(--lime);text-transform:uppercase}
+.birthday-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(22px,4vw,58px);align-items:end}
+.birthday-kicker{font:500 10px "DM Mono";letter-spacing:.18em;text-transform:uppercase;color:var(--coral);margin-bottom:8px}
+.birthday-head h2{font:900 clamp(64px,8.6vw,120px)/.76 "Barlow Condensed";letter-spacing:-.045em;text-transform:uppercase;margin:0;color:#fff}
+.birthday-head h2 em{display:block;color:var(--lime);font:italic 700 .75em/.95 "Cormorant Garamond";letter-spacing:-.02em;text-transform:none;margin-top:9px}
+.birthday-letter{max-width:560px;padding-bottom:4px}
+.birthday-letter p{font:600 clamp(14px,1.2vw,17px)/1.38 "Cormorant Garamond";color:#f5f1e9;margin:0 0 7px}
+.birthday-letter strong{display:block;font:700 10px "DM Mono";letter-spacing:.13em;text-transform:uppercase;color:var(--coral);margin-top:5px}
+.birthday-gallery{
+ width:100%;flex:1;min-height:0;display:grid;
+ grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));
+ gap:3px;overflow:hidden;
+}
+.birthday-gallery .photo{background:#111722;border:1px solid #ffffff58;overflow:hidden;min-width:0;min-height:0}
+.birthday-gallery .photo img{
+ display:block;width:100%;height:100%;max-width:100%;max-height:100%;
+ object-fit:contain!important;object-position:center;background:transparent;
+ border:0!important;box-shadow:none!important;
+}
+.birthday-bottom{border-top:1px solid #ffffff40;padding-top:6px;color:#d9dce3;font-size:8px}
+.birthday-bottom strong{font-weight:500;color:var(--lime)}
+.honourable{margin-top:3px}
+.end-collage{grid-template-columns:1fr 1fr!important;grid-template-rows:1fr!important;gap:5px!important}
+.end-shot{display:flex;align-items:center;justify-content:center;background:#0d111a}
+.end-shot img{width:100%;height:100%;object-fit:contain!important}
+.butterflies{position:fixed;inset:0;z-index:7;pointer-events:none;overflow:hidden}
+.butterfly{position:absolute;width:clamp(19px,2vw,29px);height:23px;opacity:.72;filter:drop-shadow(0 2px 4px #0006);animation:ambientFlutter var(--dur,32s) ease-in-out var(--delay,0s) infinite alternate}
+.butterfly svg{width:100%;height:100%;display:block;animation:wingBeat .32s ease-in-out infinite alternate}
+@keyframes wingBeat{from{transform:scaleX(.72) rotate(-8deg)}to{transform:scaleX(1) rotate(8deg)}}
+@keyframes ambientFlutter{
+ 0%{transform:translate3d(0,0,0) rotate(-12deg)}
+ 35%{transform:translate3d(var(--dx,3vw),-2vh,0) rotate(14deg)}
+ 70%{transform:translate3d(calc(var(--dx,3vw)*-1),3vh,0) rotate(-8deg)}
+ 100%{transform:translate3d(var(--dx,3vw),-1vh,0) rotate(10deg)}
+}
+.burst-butterfly{position:fixed;left:var(--x,50%);top:var(--y,55%);width:var(--size,28px);height:var(--size,28px);z-index:22;pointer-events:none;opacity:0;animation:burstAway var(--dur,5s) cubic-bezier(.2,.7,.25,1) var(--delay,0s) forwards;filter:drop-shadow(0 4px 8px #0008)}
+.burst-butterfly svg{width:100%;height:100%;animation:wingBeat .18s ease-in-out infinite alternate}
+@keyframes burstAway{
+ 0%{opacity:0;transform:translate3d(0,0,0) rotate(0) scale(.15)}
+ 12%{opacity:1}
+ 45%{opacity:1;transform:translate3d(calc(var(--dx)*.48),calc(var(--dy)*.48),0) rotate(145deg) scale(1.1)}
+ 100%{opacity:0;transform:translate3d(var(--dx),var(--dy),0) rotate(330deg) scale(.8)}
+}
+@media(max-width:760px){
+ .birthday{padding:8px 10px;gap:6px}
+ .birthday-top,.birthday-bottom{font-size:7px;letter-spacing:.08em}
+ .birthday-head{grid-template-columns:1fr 1fr;gap:8px;align-items:center}
+ .birthday-kicker{font-size:7px;margin-bottom:5px}
+ .birthday-head h2{font-size:clamp(38px,9.6vw,66px);line-height:.78}
+ .birthday-head h2 em{margin-top:6px}
+ .birthday-letter p{font-size:clamp(11px,3.1vw,14px);line-height:1.25;margin-bottom:5px}
+ .birthday-letter strong{font-size:7px}
+ .birthday-gallery{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:2px}
+ .end-collage{height:auto!important;grid-template-columns:1fr 1fr!important}
+}
+@media(max-width:390px){
+ .birthday-head h2{font-size:37px}
+ .birthday-letter p{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.butterfly,.burst-butterfly{animation:none!important;display:none!important}}
+
 </style>
 </head>
 <body>
@@ -382,10 +459,24 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
  <div class="collage collage-moods" data-photos="1015303318,1103120490,1216146503,422079527,835784512,972276770"></div>
 </section>
 
+
+<section class="page spread dark-page" data-title="The Pihu frequency">
+ <div class="copy">
+  <div class="section-no">05 / THE PIHU FREQUENCY</div>
+  <h2>Made of<br><em>contrasts.</em></h2>
+  <p>Doja Cat energy one day, Lana Del Rey daydreams the next. A little main-character confidence, a little softness, and a hundred moods in between. You somehow make every version feel completely you.</p>
+  <p>Brownie missions, momos, masala dosa, ice cream, pizza and Bingo Mad Angles. When a craving arrives while we're apart, Blinkit becomes our tiny rescue plan.</p>
+  <p>Your free-time schedule is basically reels, talking to me, finding something good to eat, and sleeping like it's a competitive sport. And whether you're all dressed up or just being yourself, you never need to try hard to be beautiful.</p>
+  <div class="honourable">HONOURABLE MENTION <span>“ONE DOSA ONLY.”</span></div>
+  <div class="pull">The appetite has big plans. The dosa has other plans.</div>
+ </div>
+ <div class="collage collage-note" data-photos="12541426,1658333250,1046483623,1573743626"></div>
+</section>
+
 <section class="page formula" data-title="The Pihu formula">
  <div class="formula-layout">
   <div>
-   <div class="section-no">05 / A FIELD GUIDE TO PIHU</div>
+   <div class="section-no">06 / THE US EQUATION</div>
    <h2>The Pihu<br><em>formula.</em></h2>
    <div class="formula-intro">Not a list of favourites. The combination that makes you, unmistakably you.</div>
    <div class="clock" aria-label="Time since 15 March 2022">
@@ -419,7 +510,7 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
 
 <section class="page spread" data-title="Places that became ours">
  <div class="copy">
-  <div class="section-no">06 / PLACES THAT BECAME OURS</div>
+  <div class="section-no">07 / PLACES THAT BECAME OURS</div>
   <h2>The place was<br><em>never the point.</em></h2>
   <p>Bitcoin Cafe may be gone, but the little rituals aren't. Hills, ghats, long drives, quiet corners, random food stops. Wherever we went together started feeling like our place.</p>
   <div class="pull">Some memories are better left between two people.</div>
@@ -430,7 +521,7 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
 
 <section class="page spread paper-alt" data-title="The real story">
  <div class="copy">
-  <div class="section-no">07 / THE REAL STORY</div>
+  <div class="section-no">08 / THE REAL STORY</div>
   <h2>Not every day<br><em>was easy.</em></h2>
   <p>Busy schedules. Distance. Misunderstandings and little fights — and moments when I could have listened better, understood sooner, or handled things with more care.</p>
   <p>I'm not going to pretend we got every scene right. We didn't. But we kept showing up, learning each other, and finding our way back. I know I have things to do better, and I want to keep doing that work.</p>
@@ -442,11 +533,11 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
 <section class="page end" data-title="The part that stays">
  <div class="end-layout">
   <div class="end-collage" aria-label="Three favourite photographs of us">
-   <figure class="end-shot"><img src="assets/Snapchat-1385220478.jpg" alt="Vaibhav and Pihu sharing a quiet, playful moment"></figure>
-   <figure class="end-shot"><img src="assets/Snapchat-869463926.jpg" alt="Vaibhav and Pihu together at the Ganpati celebration"></figure>
+   <figure class="end-shot"><img src="assets/Snapchat-165594601.jpg" alt="A playful close-up moment of Vaibhav and Pihu"></figure>
+   <figure class="end-shot"><img src="assets/Snapchat-1659831405.jpg" alt="Vaibhav and Pihu together on a hillside"></figure>
   </div>
   <div class="end-copy">
-   <div class="section-no">08 / THE PART THAT STAYS</div>
+   <div class="section-no">09 / THE PART THAT STAYS</div>
    <h2>Still my<br>favourite.<em>And it's still you.</em></h2>
    <p>I love the loud, silly version of us, and the quiet one too — the long drives, the shared food, the comfortable silences, the tiny moments nobody else would think to save.</p>
    <p>I love your sleepy Eepy Cat side, your dramatic side, your caring side, and the girl who can make me laugh when I least expect it.</p>
@@ -456,6 +547,25 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
   </div>
  </div>
 </section>
+
+
+<section class="page birthday" data-title="Happy birthday, Pihu">
+ <div class="birthday-top"><span>10 / THE DAY IS YOURS</span><span>24 · 12 · 2026</span></div>
+ <div class="birthday-head">
+  <div>
+   <div class="birthday-kicker">For the girl I get to celebrate</div>
+   <h2>HAPPY<br>BIRTHDAY,<em>MUNNU.</em></h2>
+  </div>
+  <div class="birthday-letter">
+   <p>I hope this year gives you the kind of days you want to replay: more laughter, peaceful moments, spontaneous plans, good food, and a hundred little reasons to smile.</p>
+   <p>Keep being soft and stubborn, sleepy and unstoppable, dramatic and wonderfully caring. I hope you always know how loved you are — in every version, on ordinary days too.</p>
+   <strong>Today is yours. All of it.</strong>
+  </div>
+ </div>
+ <div class="birthday-gallery" data-photos="109328883,1196957036,1371798485,1389132060,1421210214,1625065027,1885655549,1940069539,1948187720,204240852,214695784,241455923,256971976,264086017,284864014,294607750,32163929,562363471,590570892,632735973,695834214,716298579,725883345,727814324,741463850,815336844,867991316,939072823,970407254,970542885,991678258,994603165"></div>
+ <div class="birthday-bottom"><span>EVERY LITTLE FRAME, STILL OURS</span><strong>ALWAYS YOURS, VAIBHAV. ♡</strong></div>
+</section>
+
 </main>
 <nav class="nav" aria-label="Page navigation">
  <button id="back" disabled>← Previous</button><span class="hint" id="hint">BEGIN</span><button class="next" id="next">Start reading →</button>
@@ -463,7 +573,7 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
 <div class="music"><button id="toggle" aria-label="Play or pause soundtrack" title="Play or pause soundtrack">▶</button></div>
 <audio id="track" loop preload="auto" autoplay playsinline><source src="Lana%20Del%20Rey%20-%20Brooklyn%20Baby%20(Instrumental).mp3" type="audio/mpeg"></audio>
 </div>
-<div class="butterflies" aria-hidden="true"><span>🦋</span><span>🦋</span><span>🦋</span><span>🦋</span></div>
+<div class="butterflies" id="butterflyField" aria-hidden="true"></div>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer"><button id="closeLightbox">Close ×</button><img id="large" alt="A saved memory"></div>
 <script>
 const pages=Array.from(document.querySelectorAll(".page"));
@@ -499,13 +609,13 @@ const imageAlt={
  "2039570887":"A soft moment together",
  "2091954290":"A photo from the archive"
 };
-document.querySelectorAll(".collage").forEach(gallery=>{
+document.querySelectorAll(".collage, .birthday-gallery").forEach(gallery=>{
  const ids=(gallery.dataset.photos||"").split(",").filter(Boolean);
  ids.forEach((id)=>{
   const figure=document.createElement("figure");figure.className="photo";
   const img=document.createElement("img");
   img.src="assets/Snapchat-"+id+".jpg";img.alt=imageAlt[id]||"A memory together";
-  img.loading="eager";img.decoding="async";
+  img.loading=gallery.classList.contains("birthday-gallery")?"lazy":"eager";img.decoding="async";
   const setOrientation=()=>{
    if(!img.naturalWidth||!img.naturalHeight)return;
    const ratio=img.naturalWidth/img.naturalHeight;
@@ -520,6 +630,41 @@ document.querySelectorAll(".collage").forEach(gallery=>{
   gallery.append(figure);
  });
 });
+
+const butterflyField=document.getElementById("butterflyField");
+const butterflyPalette=[["#ff5378","#ffc15f"],["#42d7ee","#4b70ff"],["#d8ff3f","#ff784f"],["#b28aff","#ff75b8"],["#ff9b4b","#ffe36e"],["#5de0a5","#59a8ff"]];
+function butterflySvg(pair){
+ const [a,b]=pair;
+ return '<svg viewBox="0 0 40 32" aria-hidden="true"><path d="M19 15C8 -1 0 3 3 14C5 22 13 22 19 17Z" fill="'+a+'"/><path d="M21 15C32 -1 40 3 37 14C35 22 27 22 21 17Z" fill="'+a+'"/><path d="M19 18C8 12 7 25 15 28L19 21Z" fill="'+b+'"/><path d="M21 18C32 12 33 25 25 28L21 21Z" fill="'+b+'"/><path d="M20 12L20 28" stroke="#171a25" stroke-width="1.5" stroke-linecap="round"/></svg>';
+}
+for(let i=0;i<14;i++){
+ const node=document.createElement("span"),pair=butterflyPalette[i%butterflyPalette.length];
+ node.className="butterfly";node.innerHTML=butterflySvg(pair);
+ node.style.left=(Math.random()*100)+"%";node.style.top=(8+Math.random()*84)+"%";
+ node.style.setProperty("--dur",(23+Math.random()*24)+"s");
+ node.style.setProperty("--delay",(-Math.random()*40)+"s");
+ node.style.setProperty("--dx",((Math.random()*10)-5)+"vw");
+ butterflyField.append(node);
+}
+function launchBirthdayButterflies(){
+ document.querySelectorAll(".burst-butterfly").forEach(n=>n.remove());
+ for(let i=0;i<42;i++){
+  const node=document.createElement("span"),pair=butterflyPalette[(i*5)%butterflyPalette.length];
+  node.className="burst-butterfly";node.innerHTML=butterflySvg(pair);
+  const angle=(Math.PI*2*i/42)+(Math.random()-.5)*.45;
+  const distance=window.innerWidth*(.25+Math.random()*.42);
+  const dx=Math.cos(angle)*distance,dy=Math.sin(angle)*window.innerHeight*(.28+Math.random()*.32);
+  node.style.setProperty("--x",(45+Math.random()*10)+"%");
+  node.style.setProperty("--y",(38+Math.random()*25)+"%");
+  node.style.setProperty("--dx",dx+"px");node.style.setProperty("--dy",dy+"px");
+  node.style.setProperty("--dur",(4.2+Math.random()*2.8)+"s");
+  node.style.setProperty("--delay",(Math.floor(i/14)*.65+Math.random()*.5)+"s");
+  node.style.setProperty("--size",(18+Math.random()*26)+"px");
+  document.body.append(node);
+  window.setTimeout(()=>node.remove(),10500);
+ }
+}
+
 function updateNav(){
  back.disabled=index===0;
  next.textContent=index===pages.length-1?"Read again ↻":"Next page →";
@@ -536,18 +681,14 @@ function show(n){
  incoming.classList.remove("active");
  void incoming.offsetWidth;
  incoming.classList.add("active");
+ if(incoming.classList.contains("birthday"))launchBirthdayButterflies();
  updateNav();
  window.setTimeout(()=>{changing=false},300);
 }
 function advance(){show(index===pages.length-1?0:index+1)}
 const enterButton=document.getElementById("enter");
-enterButton.addEventListener("click",async()=>{
- if(track.paused){
-  const started=await playMusic();
-  if(started){enterButton.textContent="Now open the book ↗";return;}
- }
- show(1);
-});
+document.querySelector(".cover").addEventListener("pointerdown",()=>{if(track.paused)playMusic()},{once:true});
+enterButton.addEventListener("click",()=>{playMusic();show(1)});
 back.addEventListener("click",()=>show(index-1));
 next.addEventListener("click",advance);
 document.addEventListener("keydown",e=>{
