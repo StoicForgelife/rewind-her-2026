@@ -1,266 +1,472 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f0eee8"><title>A Little Book of Pihu</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3efe6">
+<meta name="description" content="A birthday keepsake made by Vaibhav for Pihu.">
+<title>For Pihu — from Vaibhav</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f6f2e9;--ink:#101b2d;--red:#b52b4c;--muted:#465267;--rule:#b8b2a7;--blue:#1c4777}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font-family:"Manrope",Arial,sans-serif}button{font:inherit;cursor:pointer}
-.book{height:100dvh;display:grid;grid-template-rows:42px minmax(0,1fr) 58px}.mast{display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid var(--rule);font:9px "DM Mono";letter-spacing:.15em;text-transform:uppercase}.mast span:last-child{color:var(--muted)}
-.stage{position:relative;overflow:hidden;min-height:0}.page{position:absolute;inset:0;display:none;overflow:hidden;padding:clamp(18px,3vh,38px) clamp(22px,5vw,82px)}.page.active{display:flex}.page.entering{display:flex;z-index:2;animation:pageIn .38s cubic-bezier(.22,.72,.24,1) both}.page.leaving{display:flex;z-index:1;animation:pageOut .26s ease both;pointer-events:none}@keyframes pageIn{from{opacity:0;transform:translate3d(14px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}@keyframes pageOut{from{opacity:1;transform:translate3d(0,0,0)}to{opacity:0;transform:translate3d(-8px,0,0)}}
-.cover{background:var(--paper);align-items:center;justify-content:center}.cover-inner{width:min(1120px,100%);height:100%;display:flex;flex-direction:column;justify-content:space-between}.cover-head,.cover-foot{display:flex;justify-content:space-between;gap:20px;font:9px "DM Mono";letter-spacing:.14em;text-transform:uppercase}.cover-head{border-bottom:1px solid var(--ink);padding-bottom:10px}.cover-title{margin:auto 0;position:relative;padding-right:min(34vw,390px);min-height:350px;display:flex;flex-direction:column;justify-content:center}.cover-art{position:absolute;right:0;top:50%;transform:translateY(-50%);width:min(31vw,360px);height:min(57vh,480px);display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:1fr 1fr;gap:9px}.cover-art img{width:100%;height:100%;min-height:0;object-fit:cover;border:5px solid var(--paper);box-shadow:0 8px 24px #101b2d22}.cover-art img:first-child{grid-row:span 2}.cover-title .overline{font:10px "DM Mono";letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:20px}.cover h1{font:800 clamp(68px,12.5vw,164px)/.78 "Manrope";letter-spacing:-.105em;text-transform:uppercase;margin:0}.cover h1 em{font:italic 500 .58em "DM Serif Display";letter-spacing:-.055em;text-transform:none;color:var(--red)}.cover-deck{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-top:30px}.cover-deck p{font:italic 500 clamp(20px,2.8vw,34px)/1.15 "Playfair Display";max-width:620px;margin:0}.cover-deck small{max-width:220px;font-size:11px;line-height:1.5;color:var(--muted)}.enter{background:var(--red);color:#fff;border:0;padding:13px 18px;font:10px "DM Mono";letter-spacing:.12em;text-transform:uppercase}
-.editorial{align-items:center;gap:clamp(25px,5vw,78px)}.editorial:nth-child(odd){background:#e7e4dc}.text{flex:0 0 36%;max-width:480px;display:flex;flex-direction:column;gap:clamp(13px,1.9vh,22px)}.number{font:10px "DM Mono";letter-spacing:.16em;color:var(--red);text-transform:uppercase}.text h2{font:800 clamp(48px,6.1vw,88px)/.88 "DM Sans";letter-spacing:-.075em;text-transform:uppercase;margin:0}.text h2 i{font:italic 500 .9em "Playfair Display";text-transform:none;letter-spacing:-.04em;color:var(--red)}.text p{font-size:clamp(15px,1.28vw,18px);font-weight:500;line-height:1.55;color:#252a32;margin:0;max-width:490px}.quote{font:italic 500 clamp(22px,2.35vw,32px)/1.2 "Playfair Display";margin:4px 0}.micro{font:9px "DM Mono";letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.gallery{flex:1;min-width:0;max-width:980px;height:min(78vh,720px);display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:14px;align-self:center;overflow:visible;padding:8px}.photo{min-width:0;min-height:0;margin:0;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:zoom-in;background:#e4dfd4;box-shadow:0 12px 28px #101b2d20}.photo:nth-child(4n+1){grid-row:span 2}.photo:nth-child(4n+2){transform:translateY(10px)}.photo:nth-child(4n+3){transform:translateY(-7px)}.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;image-orientation:from-image;border:7px solid #fff;box-shadow:0 3px 16px #1112}.photo:hover{outline:3px solid var(--red);outline-offset:3px;z-index:2}
-.formula-page{background:var(--ink);color:var(--paper);align-items:center}.formula-layout{width:min(1080px,100%);display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.formula-layout h2{font:800 clamp(48px,7vw,94px)/.84 "DM Sans";letter-spacing:-.09em;text-transform:uppercase;margin:16px 0}.formula-layout h2 i{color:#e65a4d;font:italic 500 .8em "Playfair Display";text-transform:none}.formula-copy{font:italic 500 clamp(20px,2.4vw,30px)/1.35 "Playfair Display";color:#ddd8ce}.equation{border-top:1px solid #68748a;border-bottom:1px solid #68748a;padding:22px 0;font:600 clamp(23px,3vw,38px)/1.25 "DM Sans";letter-spacing:-.035em}.equation .mathline{display:block;margin:8px 0}.equation .operator{color:#f0b35a;font-family:"Playfair Display";font-style:italic}.equation sub,.equation sup{font-size:.48em;color:#b8c3d4}.equation .accent{color:#ff7186}.solve-btn{margin-top:18px;background:#f0b35a;color:#101b2d;border:0;padding:12px 18px;font:700 10px "DM Mono";letter-spacing:.14em}.solution{max-height:0;overflow:hidden;opacity:0;transform:translateY(18px);transition:max-height .55s ease,opacity .4s ease,transform .45s ease;font-size:15px;line-height:1.7;color:#e6eaf0}.solution.open{max-height:420px;opacity:1;transform:none}.solution p{margin:12px 0 0}.equation span{color:#e65a4d}.clock{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px}.unit strong{display:block;font:700 26px "DM Sans";font-variant-numeric:tabular-nums}.unit small{font:8px "DM Mono";letter-spacing:.12em;text-transform:uppercase;color:#aaa}
-.end{align-items:center;justify-content:center;text-align:center;background:#101b2d;color:#f6f2e9}.end-inner{max-width:850px}.end h2{font:800 clamp(64px,11vw,148px)/.82 "DM Sans";letter-spacing:-.09em;text-transform:uppercase;margin:25px 0;color:#f6f2e9}.end p{font:italic 500 clamp(19px,2.5vw,30px)/1.35 "Playfair Display";max-width:700px;margin:0 auto}.sign{font:italic 500 25px "Playfair Display";margin-top:28px}
-.nav{display:flex;align-items:center;justify-content:space-between;padding:7px 18px;border-top:1px solid var(--rule);background:var(--paper)}.nav button{border:1px solid var(--ink);background:transparent;color:var(--ink);padding:10px 16px;font:10px "DM Mono";letter-spacing:.1em;text-transform:uppercase}.nav .next{background:var(--ink);color:#fff}.nav button:disabled{opacity:.25}.hint{font:9px "DM Mono";letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.music{position:fixed;right:18px;top:51px;z-index:5}.music button{border:1px solid var(--ink);background:var(--paper);width:34px;height:34px;border-radius:50%}
-.lightbox{position:fixed;inset:0;z-index:20;background:#111e;display:none;align-items:center;justify-content:center;padding:30px}.lightbox.open{display:flex}.lightbox img{max-width:92vw;max-height:88vh;width:auto;height:auto;object-fit:contain}.lightbox button{position:absolute;top:15px;right:15px;background:var(--paper);border:0;padding:10px 14px}
-@media(max-width:760px){.book{grid-template-rows:40px minmax(0,1fr) 54px}.mast{padding:0 13px;font-size:8px}.page{padding:16px 16px 18px}.cover-inner{justify-content:space-around}.cover-title{padding-right:0;min-height:0}.cover-art{position:relative;top:auto;right:auto;transform:none;width:100%;height:23vh;max-height:190px;margin:14px 0 0;grid-template-columns:1.2fr .8fr .8fr;grid-template-rows:1fr}.cover-art img:first-child{grid-row:auto}.cover h1{font-size:clamp(60px,16vw,105px)}.cover-head,.cover-foot{font-size:7px}.cover-deck{display:block;margin-top:20px}.cover-deck p{font-size:22px}.cover-deck small{display:block;margin-top:12px;font-size:10px}.editorial{flex-direction:column;align-items:stretch;justify-content:center;gap:15px}.text{flex:0 0 auto;max-width:none;gap:8px}.text h2{font-size:clamp(35px,9vw,53px)}.text p{font-size:11px;line-height:1.42}.quote{font-size:17px}.gallery{flex:none;width:100%;max-width:none;height:42vh;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:7px;align-self:stretch}.photo:nth-child(4n+1){grid-row:span 2}.photo:nth-child(4n+2),.photo:nth-child(4n+3){transform:none}.photo img{border-width:4px}.text p{font-size:13px;line-height:1.48}.formula-layout{grid-template-columns:1fr;gap:14px}.formula-layout h2{font-size:clamp(47px,12vw,70px)}.equation{font-size:29px;padding:18px 0}.formula-copy{font-size:18px}.nav{padding:5px 9px}.nav button{padding:9px 11px;font-size:9px}.hint{font-size:7px}.end h2{font-size:clamp(50px,14vw,82px)}.end p{font-size:18px}}
-@media(max-height:680px) and (min-width:761px){.page{padding-top:14px;padding-bottom:14px}.text{gap:8px}.text h2{font-size:clamp(34px,4.5vw,58px)}.text p{font-size:12px}.gallery{grid-template-columns:repeat(4,minmax(0,1fr));height:72vh}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
-.butterfly-field{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}.butterfly-field span{position:absolute;left:-8vw;top:18%;font-size:19px;opacity:.72;animation:flutter 24s linear infinite}.butterfly-field span:nth-child(2){top:65%;font-size:14px;animation-duration:31s;animation-delay:-9s}.butterfly-field span:nth-child(3){top:36%;font-size:23px;animation-duration:28s;animation-delay:-17s}.butterfly-field span:nth-child(4){top:82%;font-size:13px;animation-duration:34s;animation-delay:-21s}.butterfly-field span:nth-child(5){top:8%;font-size:16px;animation-duration:26s;animation-delay:-13s}@keyframes flutter{0%{transform:translate3d(-10vw,0,0) rotate(-12deg)}25%{transform:translate3d(30vw,7vh,0) rotate(14deg)}50%{transform:translate3d(58vw,-5vh,0) rotate(-10deg)}75%{transform:translate3d(86vw,8vh,0) rotate(12deg)}100%{transform:translate3d(115vw,-2vh,0) rotate(-8deg)}}@media(prefers-reduced-motion:reduce){.butterfly-field{display:none}}
-/* Editorial art direction: hero portrait, varied spreads, compact formula */
-.cover-title{padding-right:0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,44%);grid-template-rows:auto auto;column-gap:clamp(24px,4vw,64px);align-items:center}
-.cover-title .overline{grid-column:1;grid-row:1;font:600 12px "DM Mono";letter-spacing:.14em;line-height:1.5;margin:0 0 22px}
-.cover-title h1{grid-column:1;grid-row:2;font-size:clamp(72px,9.4vw,138px);line-height:.84;letter-spacing:-.09em;z-index:1}
-.cover-art{position:relative;right:auto;top:auto;transform:none;grid-column:2;grid-row:1 / span 2;width:100%;height:min(64vh,560px);display:block}
-.cover-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;border:9px solid #fff;box-shadow:0 22px 48px #101b2d28}
-.cover-art img:nth-child(2),.cover-art img:nth-child(3){display:none}
-.cover-deck{grid-column:1 / -1;display:flex;align-items:end;justify-content:space-between;margin-top:clamp(18px,3vh,34px);gap:24px}
-.cover-deck p{max-width:690px;font-size:clamp(23px,3.2vw,40px);line-height:1.08}
-.cover-deck small{display:none}
-.gallery{height:min(76vh,690px);grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:clamp(10px,1.3vw,18px);padding:0;max-width:1000px}
-.photo{background:#e5e0d7;box-shadow:0 15px 34px #101b2d18}
-.photo img{object-fit:contain;background:#e8e3da;border:8px solid #fff;box-shadow:none}
-.photo:nth-child(n){transform:none;grid-row:auto}
-.gallery[data-gallery="0"]{grid-template-columns:1.25fr .85fr;grid-template-rows:1fr 1fr}
-.gallery[data-gallery="0"] .photo:first-child{grid-row:span 2}
-.gallery[data-gallery="0"] .photo:nth-child(2){transform:translateY(12px)}
-.gallery[data-gallery="0"] .photo:nth-child(3){transform:translate(-10px,-10px)}
-.gallery[data-gallery="1"]{grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr}
-.gallery[data-gallery="1"] .photo{height:72%;align-self:center}
-.gallery[data-gallery="1"] .photo:nth-child(2){height:100%;transform:translateY(-3%)}
-.gallery[data-gallery="2"]{grid-template-columns:1.1fr .9fr;grid-template-rows:1fr 1fr}
-.gallery[data-gallery="2"] .photo:first-child{grid-row:span 2}
-.gallery[data-gallery="2"] .photo:nth-child(2){transform:translateX(5%)}
-.gallery[data-gallery="2"] .photo:nth-child(3){transform:translate(-7%,4%)}
-.gallery[data-gallery="3"]{grid-template-columns:.85fr 1.15fr;grid-template-rows:1fr 1fr}
-.gallery[data-gallery="3"] .photo:first-child{grid-row:span 2}
-.gallery[data-gallery="3"] .photo:nth-child(2){transform:translateY(8%)}
-.gallery[data-gallery="3"] .photo:nth-child(3){transform:translate(-6%,-4%)}
-.gallery[data-gallery="4"]{grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr}
-.gallery[data-gallery="4"] .photo:nth-child(2){height:78%;align-self:center}
-.gallery[data-gallery="5"]{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
-.gallery[data-gallery="5"] .photo:first-child{grid-row:span 2}
-.gallery[data-gallery="6"]{grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr}
-.gallery[data-gallery="6"] .photo:nth-child(1){height:74%;align-self:end}
-.gallery[data-gallery="6"] .photo:nth-child(2){height:100%}
-.gallery[data-gallery="6"] .photo:nth-child(3){height:82%;align-self:center}
-.formula-page{padding:clamp(18px,3vh,32px) clamp(24px,5vw,70px)}
-.formula-layout{width:min(1120px,100%);grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
-.formula-layout h2{font-size:clamp(52px,6.3vw,84px);line-height:.9}
-.equation{font-size:clamp(20px,2.25vw,30px);line-height:1.2;padding:14px 0}
-.equation .mathline{margin:5px 0}
-.clock{gap:clamp(9px,1.3vw,17px);margin-top:15px}
-.unit strong{font-size:clamp(20px,2vw,27px)}
-.solution{font-size:clamp(12px,1vw,14px);line-height:1.48}
-.solution.open{max-height:240px}
-.solve-btn{margin-top:12px;padding:10px 15px}
-.end{background:#101b2d}
-.end-inner{max-width:900px}
-.end h2{font-size:clamp(54px,8vw,112px);line-height:.9;margin:20px 0;color:#f6f2e9}
-.end p{font-size:clamp(18px,2vw,26px);line-height:1.5;max-width:780px}
-.sign{font-size:clamp(21px,2.2vw,28px);margin-top:22px;color:#e6b85c}
-.page.entering{animation:pageIn .25s cubic-bezier(.2,.7,.2,1) both}
-.page.leaving{animation:pageOut .18s ease both}
+:root{--paper:#f3efe6;--paper2:#e9e2d5;--ink:#111d31;--wine:#76283b;--wine2:#a43a4c;--gold:#d6ad66;--muted:#5c5b59;--rule:#c9c0b2;--white:#fffdf8}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font-family:Manrope,Arial,sans-serif}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.book{height:100dvh;min-height:0;display:grid;grid-template-rows:42px minmax(0,1fr) 58px;overflow:hidden}
+.mast{display:flex;align-items:center;justify-content:space-between;padding:0 clamp(14px,3vw,42px);border-bottom:1px solid var(--rule);font:10px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;background:var(--paper);z-index:6}
+.mast strong{font-weight:500;color:var(--wine)}
+.mast span:last-child{color:var(--muted)}
+.stage{position:relative;min-width:0;min-height:0;overflow:hidden;isolation:isolate}
+.page{position:absolute;inset:0;display:none;overflow:hidden;min-width:0;min-height:0;padding:clamp(20px,3.2vh,42px) clamp(22px,5vw,84px)}
+.page.active{display:flex;animation:pageIn .36s cubic-bezier(.2,.75,.22,1) both}
+@keyframes pageIn{from{opacity:0;transform:translate3d(18px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.cover{padding:clamp(16px,2.4vh,30px) clamp(24px,5.5vw,92px);display:flex;flex-direction:column;background:var(--paper)}
+.cover-meta{display:flex;justify-content:space-between;gap:18px;border-bottom:1px solid var(--ink);padding-bottom:11px;font:10px "DM Mono";letter-spacing:.13em;text-transform:uppercase}
+.cover-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.86fr);gap:clamp(24px,5vw,76px);align-items:center;padding:clamp(14px,2.8vh,32px) 0}
+.cover-copy{min-width:0;z-index:1}
+.kicker,.number{font:500 11px "DM Mono";letter-spacing:.17em;text-transform:uppercase;color:var(--wine)}
+.cover h1{font:800 clamp(72px,10.7vw,154px)/.78 "Barlow Condensed";letter-spacing:-.045em;text-transform:uppercase;margin:22px 0 18px}
+.cover h1 em{display:block;font:italic 600 clamp(38px,5.1vw,72px)/.98 "Cormorant Garamond";letter-spacing:-.025em;text-transform:none;color:var(--wine);margin-top:13px}
+.cover-deck{font:italic 600 clamp(22px,2.7vw,36px)/1.12 "Cormorant Garamond";max-width:650px;margin:20px 0 0}
+.cover-sub{font:500 13px/1.6 Manrope;color:var(--muted);max-width:470px;margin-top:18px}
+.cover-photo{height:min(68vh,650px);min-height:280px;background:#182235;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 24px 60px #111d3128;position:relative}
+.cover-photo img{width:100%;height:100%;object-fit:contain;object-position:center;display:block}
+.cover-photo:after{content:"";position:absolute;inset:12px;border:1px solid #ffffff50;pointer-events:none}
+.cover-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--rule);padding-top:12px;font:10px "DM Mono";letter-spacing:.12em;text-transform:uppercase}
+.cover-bottom button{border:0;background:var(--wine);color:var(--white);padding:14px 21px;font:500 10px "DM Mono";letter-spacing:.14em;text-transform:uppercase;transition:background .2s,transform .2s}
+.cover-bottom button:hover{background:var(--ink);transform:translateY(-2px)}
+.editorial{display:grid;grid-template-columns:minmax(270px,.78fr) minmax(0,1.22fr);gap:clamp(24px,5vw,86px);align-items:center;background:var(--paper)}
+.editorial:nth-of-type(odd){background:#ece7dc}
+.text{min-width:0;max-width:510px;display:flex;flex-direction:column;gap:clamp(10px,1.65vh,20px)}
+.number{font-size:10px}
+.text h2{font:800 clamp(52px,6.6vw,96px)/.82 "Barlow Condensed";letter-spacing:-.035em;text-transform:uppercase;margin:0}
+.text h2 i{font:italic 600 .82em "Cormorant Garamond";letter-spacing:-.025em;text-transform:none;color:var(--wine);white-space:normal}
+.text p{font:500 clamp(14px,1.17vw,17px)/1.56 Manrope;color:#30343b;margin:0;max-width:500px}
+.quote{font:italic 600 clamp(23px,2.45vw,34px)/1.1 "Cormorant Garamond";color:var(--wine);margin:0;max-width:520px}
+.small-note{font:10px "DM Mono";letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.gallery{width:100%;height:min(72vh,690px);min-width:0;min-height:0;display:grid;gap:12px;align-self:center;overflow:hidden}
+.photo{margin:0;min-width:0;min-height:0;overflow:hidden;background:#d9d3c8;position:relative;box-shadow:0 14px 32px #101b2d18}
+.photo img{display:block;width:100%;height:100%;object-fit:contain;background:#161f2e}
+.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;background:linear-gradient(transparent,#111d31a8);font:9px "DM Mono";letter-spacing:.12em;text-transform:uppercase;color:white;opacity:0;transition:opacity .2s}
+.photo:hover figcaption{opacity:1}
+.gallery.note{grid-template-columns:1.08fr .92fr;grid-template-rows:1fr 1fr}
+.gallery.note .photo:first-child{grid-row:span 2}
+.gallery.note .photo:nth-child(2){transform:translateY(5%)}
+.gallery.note .photo:nth-child(3){transform:translateX(-4%)}
+.gallery.rhythm{grid-template-columns:1.02fr .98fr 1.03fr;grid-template-rows:1fr 1fr}
+.gallery.rhythm .photo:nth-child(1){grid-row:span 2}
+.gallery.rhythm .photo:nth-child(2){transform:translateY(8%)}
+.gallery.rhythm .photo:nth-child(3){transform:translateY(-4%)}
+.gallery.rhythm .photo:nth-child(4){grid-column:2 / 4;max-height:84%;width:75%;justify-self:center}
+.gallery.september{grid-template-columns:1.15fr .85fr;grid-template-rows:1fr 1fr}
+.gallery.september .photo:nth-child(1){grid-row:span 2}
+.gallery.september .photo:nth-child(2){transform:translate(5%,4%)}
+.gallery.september .photo:nth-child(3){transform:translate(-7%,-4%)}
+.gallery.moods{grid-template-columns:1.05fr .95fr .95fr;grid-template-rows:1fr 1fr}
+.gallery.moods .photo:nth-child(1){grid-row:span 2}
+.gallery.moods .photo:nth-child(2){transform:translateY(7%)}
+.gallery.moods .photo:nth-child(3){transform:translateY(-5%)}
+.gallery.moods .photo:nth-child(4){grid-column:2 / 4;width:70%;justify-self:center}
+.gallery.places{grid-template-columns:1fr 1fr;grid-template-rows:1.15fr .85fr}
+.gallery.places .photo:nth-child(1){grid-column:1 / 3}
+.gallery.places .photo:nth-child(2){transform:translateY(-5%)}
+.gallery.places .photo:nth-child(3){transform:translateY(5%)}
+.gallery.story{grid-template-columns:1.15fr .85fr;grid-template-rows:1fr 1fr}
+.gallery.story .photo:nth-child(1){grid-row:span 2}
+.gallery.story .photo:nth-child(2){transform:translateY(8%)}
+.gallery.story .photo:nth-child(3){transform:translate(-5%,-5%)}
+.formula-page{background:var(--ink);color:var(--paper);align-items:center;padding:clamp(22px,3.5vh,44px) clamp(24px,5vw,88px)}
+.formula-layout{width:min(1220px,100%);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,76px);align-items:center}
+.formula-page .number{color:#e6bd78}
+.formula-layout h2{font:800 clamp(64px,8vw,116px)/.8 "Barlow Condensed";letter-spacing:-.04em;text-transform:uppercase;margin:20px 0}
+.formula-layout h2 i{display:block;color:#d9a8a1;font:italic 600 .72em "Cormorant Garamond";letter-spacing:-.02em;text-transform:none;margin-top:12px}
+.formula-copy{font:italic 600 clamp(22px,2.5vw,34px)/1.12 "Cormorant Garamond";color:#e9e0d1;max-width:510px}
+.clock{display:flex;gap:clamp(12px,1.7vw,24px);flex-wrap:wrap;margin-top:24px}
+.unit strong{display:block;font:700 clamp(23px,2.5vw,34px) Manrope;font-variant-numeric:tabular-nums;color:var(--white)}
+.unit small{display:block;margin-top:4px;font:9px "DM Mono";letter-spacing:.14em;text-transform:uppercase;color:#c5c3c2}
+.math-wrap{border-block:1px solid #627087;padding:clamp(16px,2.5vh,28px) 0;min-width:0}
+.equation{font:600 clamp(24px,3.15vw,43px)/1.25 "Cormorant Garamond";letter-spacing:-.015em;color:var(--white);overflow-wrap:anywhere}
+.equation .line{display:block;margin:7px 0}
+.equation .integral{font-size:1.4em;color:var(--gold);font-style:italic}
+.equation .accent{color:#e7a5a3}
+.equation sub,.equation sup{font:500 .44em Manrope;color:#d4d2cf}
+.solve-btn{margin-top:18px;background:var(--gold);color:var(--ink);border:0;padding:13px 19px;font:500 10px "DM Mono";letter-spacing:.13em;text-transform:uppercase;transition:transform .2s,background .2s}
+.solve-btn:hover{transform:translateY(-2px);background:#f0ce8b}
+.solution{display:none;position:absolute;inset:clamp(16px,3vh,36px) clamp(16px,3vw,42px);z-index:4;background:#17263e;border:1px solid #8a8f9a;box-shadow:0 24px 90px #0008;padding:clamp(20px,4vw,54px);align-items:center;justify-content:center;gap:clamp(12px,2vh,22px);overflow:auto}
+.solution.open{display:flex;flex-direction:column;animation:reveal .48s cubic-bezier(.2,.8,.2,1) both}
+@keyframes reveal{from{opacity:0;transform:translateY(24px) scale(.985);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+.solved-answer{font:800 clamp(35px,6vw,76px)/.92 "Barlow Condensed";letter-spacing:-.02em;text-align:center;text-transform:uppercase;color:var(--white);max-width:900px}
+.solved-answer em{display:block;font:italic 600 .7em "Cormorant Garamond";text-transform:none;color:var(--gold);margin-top:10px}
+.solution-copy{max-width:760px;font:500 clamp(13px,1.2vw,16px)/1.6 Manrope;color:#ece7df;text-align:center}
+.solution-copy p{margin:7px 0}
+.solution .close-solve{background:transparent;color:var(--gold);border:1px solid #718098;padding:11px 16px;font:10px "DM Mono";letter-spacing:.12em;text-transform:uppercase}
+.end{background:var(--wine);color:var(--white);align-items:center;justify-content:center}
+.end-grid{width:min(1250px,100%);display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,76px);align-items:center}
+.end-image{height:min(66vh,620px);background:#111d31;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 24px 70px #0004}
+.end-image img{width:100%;height:100%;object-fit:contain}
+.end-copy{max-width:630px}
+.end .number{color:#f0c77d}
+.end h2{font:800 clamp(62px,8.5vw,120px)/.79 "Barlow Condensed";letter-spacing:-.04em;text-transform:uppercase;margin:22px 0}
+.end h2 em{display:block;color:#f0c77d;font:italic 600 .68em "Cormorant Garamond";text-transform:none;letter-spacing:-.02em;margin-top:14px}
+.end p{font:600 clamp(18px,2vw,26px)/1.3 "Cormorant Garamond";color:#fff5ea;margin:0}
+.end .sign{font:italic 600 clamp(24px,2.6vw,34px) "Cormorant Garamond";margin-top:23px;color:#f0c77d}
+.end .small-note{color:#f1d5c9;margin-top:20px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px clamp(10px,2vw,24px);border-top:1px solid var(--rule);background:var(--paper);z-index:6}
+.nav button{border:1px solid var(--ink);background:transparent;color:var(--ink);padding:11px 16px;font:10px "DM Mono";letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.nav .next{background:var(--ink);color:var(--white)}
+.nav button:disabled{opacity:.25;cursor:default}
+.hint{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;font:9px "DM Mono";letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.music{position:fixed;right:18px;top:52px;z-index:10}
+.music button{width:34px;height:34px;border:1px solid var(--ink);border-radius:50%;background:var(--paper);color:var(--ink);font-size:13px}
+.lightbox{position:fixed;inset:0;z-index:30;background:#09111fee;display:none;align-items:center;justify-content:center;padding:28px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:94vw;max-height:88vh;width:auto;height:auto;object-fit:contain}
+.lightbox button{position:absolute;top:14px;right:14px;background:var(--paper);color:var(--ink);border:0;padding:10px 14px}
+.butterfly-field{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.butterfly-field span{position:absolute;left:-8vw;top:15%;font-size:17px;opacity:.35;filter:drop-shadow(0 3px 4px #0002);animation:fly 28s linear infinite}
+.butterfly-field span:nth-child(2){top:68%;font-size:13px;animation-duration:35s;animation-delay:-11s}
+.butterfly-field span:nth-child(3){top:42%;font-size:20px;animation-duration:31s;animation-delay:-20s}
+.butterfly-field span:nth-child(4){top:84%;font-size:14px;animation-duration:38s;animation-delay:-26s}
+@keyframes fly{0%{transform:translate3d(-8vw,0,0) rotate(-16deg)}22%{transform:translate3d(22vw,7vh,0) rotate(13deg)}48%{transform:translate3d(53vw,-4vh,0) rotate(-12deg)}76%{transform:translate3d(83vw,8vh,0) rotate(16deg)}100%{transform:translate3d(112vw,-2vh,0) rotate(-10deg)}}
 @media(max-width:760px){
- .cover-title{display:flex;padding:0;min-height:0;gap:12px}
- .cover-title .overline{margin:0;font-size:9px}
- .cover-title h1{font-size:clamp(48px,13vw,78px);line-height:.88}
- .cover-art{width:100%;height:36vh;max-height:330px;margin:8px 0 0}
- .cover-art img{border-width:7px}
- .cover-deck{display:block;margin-top:8px}
- .cover-deck p{font-size:clamp(19px,5.4vw,26px);line-height:1.12}
- .gallery{height:43vh;gap:7px}
- .photo img{border-width:5px}
- .gallery[data-gallery="1"] .photo,.gallery[data-gallery="4"] .photo:nth-child(2),.gallery[data-gallery="6"] .photo{height:100%;transform:none}
- .formula-layout{grid-template-columns:1fr;gap:12px}
- .formula-layout h2{font-size:clamp(43px,10vw,65px);margin:8px 0}
- .equation{font-size:clamp(19px,5vw,26px);padding:10px 0}
- .solution{font-size:11px;line-height:1.35}
- .solution.open{max-height:32vh;overflow:auto}
- .clock{gap:10px;margin-top:10px}
- .unit strong{font-size:21px}
- .end p{font-size:clamp(16px,4.5vw,20px);line-height:1.4}
- .end h2{font-size:clamp(48px,13vw,76px)}
-}
-@media(max-height:700px) and (min-width:761px){
- .cover-art{height:52vh}
- .cover-title h1{font-size:clamp(64px,8vw,108px)}
- .formula-layout h2{font-size:clamp(44px,5vw,64px)}
- .formula-copy{font-size:19px}
- .solution.open{max-height:190px;overflow:auto}
- .clock{margin-top:10px}
-}
-
-/* FINAL ART DIRECTION — generous photography, clear hierarchy, no tiny filler */
-:root{--paper:#f3efe6;--ink:#111d31;--red:#a52c48;--rule:#c8c0b3}
-html,body{font-family:"DM Sans",Arial,sans-serif}
-.book{grid-template-rows:46px minmax(0,1fr) 62px}
-.mast{font-size:10px;padding-inline:clamp(16px,3vw,42px)}
-.cover-inner{width:min(1280px,100%)}
-.cover-head,.cover-foot{font-size:10px}
-.cover-title{grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);column-gap:clamp(26px,5vw,80px)}
-.cover-title .overline{font-size:11px;letter-spacing:.18em;margin-bottom:25px}
-.cover-title h1{font-size:clamp(76px,10.5vw,158px);line-height:.82;letter-spacing:-.095em}
-.cover-art{height:min(68vh,610px);overflow:hidden}
-.cover-art img{object-fit:cover;object-position:center 38%;border:10px solid #fff;box-shadow:0 26px 65px #101b2d30}
-.cover-deck{margin-top:clamp(24px,4vh,48px)}
-.cover-deck p{font-size:clamp(27px,3.6vw,48px);max-width:850px}
-.enter{font-size:11px;padding:15px 22px;letter-spacing:.15em}
-.editorial{gap:clamp(28px,5vw,90px);padding-inline:clamp(28px,5vw,88px)}
-.text{flex-basis:34%;max-width:490px;gap:clamp(16px,2.3vh,27px)}
-.number{font-size:11px;letter-spacing:.18em}
-.text h2{font-size:clamp(54px,6.6vw,96px);line-height:.86}
-.text p{font-size:clamp(16px,1.35vw,19px);line-height:1.58}
-.quote{font-size:clamp(24px,2.65vw,36px);line-height:1.16}
-.micro{font-size:10px}
-.gallery{height:min(78vh,760px);gap:clamp(12px,1.5vw,20px);max-width:1100px}
-.photo{background:transparent;box-shadow:none;overflow:visible}
-.photo img{object-fit:contain;background:#fff;border:9px solid #fff;box-shadow:0 14px 34px #101b2d20}
-.photo:hover{outline:0;transform:translateY(-5px) rotate(0)!important;transition:transform .2s ease}
-.gallery[data-gallery="0"]{grid-template-columns:1.12fr .88fr;grid-template-rows:1fr 1fr}
-.gallery[data-gallery="0"] .photo:first-child{grid-row:span 2}
-.gallery[data-gallery="0"] .photo:nth-child(2){transform:translate(7%,4%)}
-.gallery[data-gallery="0"] .photo:nth-child(3){transform:translate(-4%,-5%)}
-.gallery[data-gallery="1"]{grid-template-columns:1fr 1.15fr 1fr;grid-template-rows:1fr}
-.gallery[data-gallery="1"] .photo:nth-child(1){height:72%;align-self:end;transform:translateY(-5%)}
-.gallery[data-gallery="1"] .photo:nth-child(2){height:100%;transform:translateY(3%)}
-.gallery[data-gallery="1"] .photo:nth-child(3){height:80%;align-self:center;transform:translateY(-8%)}
-.gallery[data-gallery="2"]{grid-template-columns:1.1fr .9fr;grid-template-rows:1fr 1fr}
-.gallery[data-gallery="2"] .photo:first-child{grid-row:span 2}
-.gallery[data-gallery="2"] .photo:nth-child(2){transform:translate(5%,7%)}
-.gallery[data-gallery="2"] .photo:nth-child(3){transform:translate(-8%,-6%)}
-.gallery[data-gallery="3"]{grid-template-columns:.85fr 1.15fr;grid-template-rows:1fr 1fr}
-.gallery[data-gallery="3"] .photo:first-child{grid-row:span 2}
-.gallery[data-gallery="3"] .photo:nth-child(2){transform:translate(7%,6%)}
-.gallery[data-gallery="3"] .photo:nth-child(3){transform:translate(-7%,-7%)}
-.gallery[data-gallery="4"]{grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr}
-.gallery[data-gallery="4"] .photo:nth-child(1){height:82%;align-self:center;transform:translateY(6%)}
-.gallery[data-gallery="4"] .photo:nth-child(2){height:100%;transform:translateY(-4%)}
-.gallery[data-gallery="4"] .photo:nth-child(3){height:76%;align-self:center;transform:translateY(8%)}
-.gallery[data-gallery="5"]{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
-.gallery[data-gallery="5"] .photo:first-child{grid-row:span 2}
-.gallery[data-gallery="5"] .photo:nth-child(2){transform:translate(6%,8%)}
-.gallery[data-gallery="5"] .photo:nth-child(3){transform:translate(-8%,-6%)}
-.gallery[data-gallery="6"]{grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr}
-.gallery[data-gallery="6"] .photo:nth-child(1){height:76%;align-self:end}
-.gallery[data-gallery="6"] .photo:nth-child(2){height:100%;transform:translateY(-3%)}
-.gallery[data-gallery="6"] .photo:nth-child(3){height:82%;align-self:center;transform:translateY(7%)}
-.formula-page{padding:clamp(24px,4vh,48px) clamp(28px,5vw,88px)}
-.formula-layout{gap:clamp(32px,5vw,80px)}
-.formula-layout h2{font-size:clamp(60px,7vw,100px)}
-.formula-copy{font-size:clamp(23px,2.5vw,34px)}
-.equation{font-size:clamp(25px,2.8vw,38px);padding:22px 0;line-height:1.24}
-.solve-btn{font-size:11px;padding:14px 20px}
-.solution{font-size:clamp(14px,1.2vw,17px);line-height:1.62}
-.solution.open{max-height:360px}
-.clock{gap:clamp(15px,2vw,25px);margin-top:26px}
-.unit strong{font-size:clamp(25px,2.4vw,34px)}
-.unit small{font-size:9px}
-.end{background:#111d31;color:#f3efe6}
-.end-inner{max-width:980px}
-.end h2{font-size:clamp(68px,10vw,142px);line-height:.84;letter-spacing:-.095em;margin:30px 0}
-.end p{font-size:clamp(21px,2.25vw,32px);line-height:1.42;max-width:900px}
-.sign{font-size:clamp(27px,3vw,40px);margin-top:34px;color:#f0c779}
-.end .number{font-size:11px;letter-spacing:.2em}
-.nav{padding:8px clamp(12px,2vw,24px)}
-.nav button{font-size:11px;padding:12px 18px}
-.hint{font-size:10px}
-.page.entering{animation:pageIn .22s cubic-bezier(.2,.7,.2,1) both}
-.page.leaving{animation:pageOut .16s ease both}
-.butterfly-field span{filter:drop-shadow(0 2px 3px #0002);opacity:.56}
-@media(max-width:760px){
- .book{grid-template-rows:40px minmax(0,1fr) 56px}
- .mast{font-size:8px}
- .cover-title{gap:8px}
- .cover-title .overline{font-size:9px;margin:0}
- .cover-title h1{font-size:clamp(54px,14vw,90px);line-height:.84}
- .cover-art{height:37vh;max-height:350px;margin:10px 0}
- .cover-art img{border-width:7px;object-position:center 38%}
- .cover-deck{margin-top:8px}
- .cover-deck p{font-size:clamp(21px,5.8vw,29px)}
- .editorial{gap:12px;padding:15px 17px}
- .text{gap:9px;max-width:none}
- .number{font-size:9px}
- .text h2{font-size:clamp(38px,10vw,59px);line-height:.88}
- .text p{font-size:clamp(12px,3.25vw,15px);line-height:1.42}
- .quote{font-size:clamp(18px,4.8vw,23px);line-height:1.13}
- .micro{font-size:8px}
- .gallery{height:43vh;gap:7px}
- .photo img{border-width:5px}
- .formula-page{padding:16px 18px}
- .formula-layout{gap:10px}
- .formula-layout h2{font-size:clamp(45px,11vw,70px);margin:8px 0}
- .formula-copy{font-size:clamp(17px,4.5vw,21px)}
- .equation{font-size:clamp(20px,5.4vw,28px);padding:10px 0}
- .solve-btn{font-size:9px;padding:10px 13px}
- .solution{font-size:clamp(10px,2.9vw,12px);line-height:1.35}
- .solution.open{max-height:29vh}
- .clock{gap:10px;margin-top:10px}
+ .book{grid-template-rows:38px minmax(0,1fr) 54px}
+ .mast{font-size:8px;padding-inline:12px}
+ .page{padding:15px 16px}
+ .cover{padding:14px 16px}
+ .cover-meta{font-size:8px;letter-spacing:.08em}
+ .cover-main{grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:10px;padding:12px 0}
+ .cover h1{font-size:clamp(50px,13.4vw,86px);margin:10px 0}
+ .cover h1 em{font-size:clamp(29px,7vw,43px);line-height:.95;margin-top:8px}
+ .cover .kicker{font-size:8px;line-height:1.4}
+ .cover-deck{font-size:clamp(18px,4.8vw,24px);margin-top:12px}
+ .cover-sub{font-size:10px;line-height:1.4;margin-top:10px}
+ .cover-photo{height:100%;min-height:0}
+ .cover-photo img{object-fit:contain}
+ .cover-bottom{font-size:8px;letter-spacing:.06em}
+ .cover-bottom button{padding:11px 12px;font-size:8px}
+ .editorial{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:10px;padding:14px 16px}
+ .text{max-width:none;gap:7px}
+ .number{font-size:8px}
+ .text h2{font-size:clamp(42px,10.5vw,63px);line-height:.82}
+ .text p{font-size:clamp(11px,3.2vw,14px);line-height:1.38}
+ .quote{font-size:clamp(19px,5vw,25px);line-height:1.04}
+ .small-note{font-size:8px}
+ .gallery{height:100%;min-height:0;gap:7px}
+ .photo figcaption{display:none}
+ .gallery.note{grid-template-columns:1.06fr .94fr;grid-template-rows:1fr 1fr}
+ .gallery.rhythm{grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr}
+ .gallery.rhythm .photo:nth-child(4){grid-column:2 / 4;width:100%;max-height:100%}
+ .gallery.september{grid-template-columns:1.08fr .92fr;grid-template-rows:1fr 1fr}
+ .gallery.moods{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+ .gallery.moods .photo:nth-child(1){grid-row:auto}
+ .gallery.moods .photo:nth-child(4){grid-column:auto;width:100%}
+ .gallery.places{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+ .gallery.places .photo:nth-child(1){grid-column:1 / 3}
+ .gallery.story{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+ .gallery.story .photo:nth-child(1){grid-row:1 / 3}
+ .photo{box-shadow:0 7px 18px #101b2d16}
+ .photo img{object-fit:contain}
+ .formula-page{padding:14px 17px}
+ .formula-layout{grid-template-columns:1fr;gap:10px;align-content:center}
+ .formula-layout h2{font-size:clamp(51px,13vw,76px);margin:8px 0}
+ .formula-layout h2 i{font-size:.68em;margin-top:6px}
+ .formula-copy{font-size:clamp(18px,4.6vw,23px);line-height:1.04}
+ .clock{gap:13px;margin-top:12px}
  .unit strong{font-size:20px}
  .unit small{font-size:7px}
- .end{padding:20px}
- .end h2{font-size:clamp(54px,14vw,88px);margin:20px 0}
- .end p{font-size:clamp(16px,4.3vw,20px);line-height:1.38}
- .sign{font-size:25px;margin-top:24px}
- .nav button{font-size:9px;padding:9px 11px}
- .hint{font-size:7px}
+ .math-wrap{padding:10px 0}
+ .equation{font-size:clamp(21px,5.4vw,28px);line-height:1.16}
+ .equation .line{margin:3px 0}
+ .solve-btn{margin-top:10px;padding:10px 13px;font-size:8px}
+ .solution{inset:10px;padding:18px 16px;gap:10px}
+ .solved-answer{font-size:clamp(36px,10vw,58px)}
+ .solution-copy{font-size:11px;line-height:1.42}
+ .end{padding:16px}
+ .end-grid{grid-template-columns:.82fr 1.18fr;gap:13px}
+ .end-image{height:58vh}
+ .end h2{font-size:clamp(47px,12.4vw,74px);margin:12px 0;line-height:.81}
+ .end h2 em{margin-top:8px}
+ .end p{font-size:clamp(14px,3.9vw,18px);line-height:1.28}
+ .end .sign{font-size:22px;margin-top:15px}
+ .end .small-note{font-size:7px;margin-top:10px}
+ .nav{padding:5px 8px}
+ .nav button{padding:9px 10px;font-size:8px}
+ .hint{font-size:7px;letter-spacing:.05em}
+ .music{top:45px;right:10px}
+ .music button{width:30px;height:30px}
 }
-@media(max-height:720px) and (min-width:761px){
- .editorial{padding-block:16px}
- .text{gap:10px}
- .text h2{font-size:clamp(44px,5.2vw,70px)}
- .text p{font-size:14px}
- .gallery{height:72vh}
- .formula-page{padding-block:14px}
- .formula-layout h2{font-size:60px}
- .solution.open{max-height:220px;overflow:auto}
- .end p{font-size:21px}
+@media(max-width:390px){
+ .cover-main{grid-template-columns:1fr .78fr}
+ .cover h1{font-size:clamp(46px,12.8vw,61px)}
+ .cover-deck{font-size:18px}
+ .editorial{padding-inline:13px}
+ .text p{font-size:11px}
+ .gallery{gap:5px}
+ .end-grid{grid-template-columns:.72fr 1.28fr}
+ .end h2{font-size:45px}
+ .end p{font-size:13px}
+ .end .sign{font-size:19px}
 }
-
-</style></head>
-<body><div class="book">
-<header class="mast"><span>A LITTLE BOOK OF PIHU</span><span id="folio">A PERSONAL EDITION · 2026</span></header>
+@media(max-height:690px) and (min-width:761px){
+ .cover-main{padding:8px 0}
+ .cover-photo{height:58vh;min-height:0}
+ .editorial{padding-block:12px}
+ .text{gap:8px}
+ .text h2{font-size:clamp(43px,5.2vw,72px)}
+ .text p{font-size:13px}
+ .gallery{height:68vh}
+ .formula-layout h2{font-size:68px;margin:12px 0}
+ .clock{margin-top:12px}
+ .end-image{height:58vh}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+ .butterfly-field{display:none}
+}
+</style>
+</head>
+<body>
+<div class="book">
+<header class="mast"><strong>PIHU × VAIBHAV</strong><span>For you · 24 December 2026</span></header>
 <main class="stage" id="stage">
-<section class="page cover active"><div class="cover-inner"><div class="cover-head"><span>For Pihu · December 24</span><span>One of one · Personal edition</span></div><div class="cover-title"><div class="overline">A little love letter · for the girl I keep choosing</div><div class="cover-art"><img src="assets/Snapchat-439156240.jpg" alt="Pihu in her black dress"><img src="assets/Snapchat-1039065655.jpg" alt="A shared memory"><img src="assets/Snapchat-1046483623.jpg" alt="Another favourite moment"></div><h1>PIHU,<br><em>in every frame.</em></h1><div class="cover-deck"><p>A whole little world, and somehow every road leads back to you.</p><small></small></div></div><div class="cover-foot"><span>Made with love, Vaibhav</span><button class="enter" id="enter">Open the book ↗</button><span>December 2026</span></div></div></section>
-<section class="page editorial" data-title="The opening note"><div class="text"><div class="number">01 / A NOTE FOR YOU</div><h2>For my <i>munnu.</i></h2><div class="quote">If I could keep one thing from this year, it would be the feeling of being with you.</div><p>Not every day was perfect. But the ordinary ones became worth remembering because you were part of them. These pages are little pieces of that.</p><div class="micro">A small archive. A very big place in my heart.</div></div><div class="gallery" data-gallery="0"></div></section>
-<section class="page editorial" data-title="More time together"><div class="text"><div class="number">02 / MORE TIME TOGETHER</div><h2>Less waiting.<br><i>More us.</i></h2><p>We went from waiting two or three months to see each other to finding more little windows in the middle of life. More meetups, more roads, more spontaneous plans.</p><div class="quote">And sometimes, out of nowhere: “I'm here.”</div><p>Me taking the detour, making the excuse, showing up near your place. Worth it. Every time.</p></div><div class="gallery" data-gallery="1"></div></section>
-<section class="page editorial" data-title="September"><div class="text"><div class="number">03 / SEPTEMBER, OUR KIND OF DAY</div><h2>One month.<br><i>A whole story.</i></h2><p>The long drive to Mount View. Lunch. Sharing ice cream. A tiny pink drop landed in mine and looked suspiciously like a heart. The universe was being dramatic.</p><p>Then Ganpati lights, pandals, photos, that long hand-in-hand walk, a little drizzle, vada pav, the mall, pizza, donuts and tea on the way home.</p><div class="quote">If a day could feel like a favourite song, it was that one.</div></div><div class="gallery" data-gallery="2"></div></section>
-<section class="page editorial" data-title="All the versions of Pihu"><div class="text"><div class="number">04 / THE MANY VERSIONS OF YOU</div><h2>One girl.<br><i>Every mood.</i></h2><p>Childish one minute, bossy the next. Dramatic, moody, caring, emotional, chaotic, shy, quietly confident. Every version is still my favourite version.</p><p>Formerly Panda. Currently Eepy Cat. Professional sleeper. Occasional menace. Unfairly pretty without even trying.</p></div><div class="gallery" data-gallery="3"></div></section>
-<section class="page editorial" data-title="The Pihu formula"><div class="text"><div class="number">05 / A FIELD GUIDE TO PIHU</div><h2>The Pihu <i>formula.</i></h2><p>A little chaos, a lot of heart, and a talent for turning an ordinary Tuesday into a story I keep replaying. The formula is not a list of things you like. It is the combination that makes you unmistakably you.</p><p><b>Confidence</b> with a little drama. <b>Softness</b> with a stubborn streak. A Doja Cat entrance, a Lana Del Rey daydream, then reels, sleepy afternoons and a sudden craving that becomes our next tiny mission.</p><p>Brownie rescues, momo plans, dosa dates, ice cream, pizza and Mad Angles are the supporting cast. Blinkit is our emergency dispatch. The main ingredient is still you — and the way every small plan becomes better when we share it.</p><div class="quote">Honourable mention: “One dosa only.”</div><div class="micro">A highly unscientific study. One very certain conclusion.</div></div><div class="gallery" data-gallery="4"></div></section>
-<section class="page editorial" data-title="Places that became ours"><div class="text"><div class="number">06 / PLACES THAT BECAME OURS</div><h2>The place was <i>never the point.</i></h2><p>Bitcoin Cafe may be gone, but the little rituals aren't. Hills, ghats, long drives, quiet corners, random food stops. Wherever we went together started feeling like our place.</p><div class="quote">Some memories are better left between two people.</div></div><div class="gallery" data-gallery="5"></div></section>
-<section class="page formula-page" data-title="The us formula"><div class="formula-layout"><div><div class="number">07 / THE US FORMULA · SINCE 15 MARCH 2022</div><h2>Time passes.<br><i>We remain.</i></h2><div class="formula-copy">One beginning. A ridiculous number of little moments since.</div><div class="clock"><div class="unit"><strong id="years">—</strong><small>Years</small></div><div class="unit"><strong id="months">—</strong><small>Months</small></div><div class="unit"><strong id="days">—</strong><small>Days</small></div><div class="unit"><strong id="hours">—</strong><small>Hours</small></div><div class="unit"><strong id="minutes">—</strong><small>Minutes</small></div><div class="unit"><strong id="seconds">—</strong><small>Seconds</small></div></div></div><div><div class="equation"><span class="derivative">d(US)/dt</span><span class="mathline"><span class="operator">∫</span><sub>15·03·2022</sub><sup>now</sup> <span class="accent">(P + V + dM)</span> dt</span><span class="mathline">− <span class="operator">∂</span><sub>distance</sub> + <span class="accent">∑ laughter</span></span><span class="mathline">= <span class="accent">US</span></span></div><button class="solve-btn" id="solve">SOLVE THE EQUATION ↗</button><div class="solution" id="solution"><p><b>P</b> = Pihu. <b>V</b> = Vaibhav. <b>dM</b> = every tiny memory added along the way.</p><p>The integral means all those moments, collected from 15 March 2022 until now. The distance term represents the hard part — the waiting, busy days and miles between us. The laughter term adds back the ridiculous, joyful bits that make the story ours.</p><p><b>And the derivative?</b> It says this is still changing with time. Not a perfect constant — a relationship we keep building, one moment at a time. The answer is simply: <b>US.</b></p></div></div></div></section>
-<section class="page editorial" data-title="The real story"><div class="text"><div class="number">08 / THE REAL STORY</div><h2>Not every day <i>was easy.</i></h2><p>Busy schedules. Distance. Misunderstandings and little fights — and moments when I could have listened better, understood you sooner, or handled things with more care.</p><p>I'm not going to pretend we got every scene right. We didn't. But we kept showing up, learning each other, and finding our way back. I want to keep getting better at that.</p><div class="quote">The real story is choosing to understand each other, again.</div></div><div class="gallery" data-gallery="6"></div></section>
-<section class="page end" data-title="The last page"><div class="end-inner"><div class="number" style="color:#e6b85c;font-size:12px">09 / THE PART THAT STAYS</div><h2>Still my<br>favourite.</h2><p>I still think about the little things: your sleepy face, the way a simple plan turns into an entire day, your laugh when something catches you off guard, and how you can make me miss you even just after saying goodbye. I love the loud, silly version of us, and the quiet one too — the long drives, the shared food, the comfortable silence, the tiny moments nobody else would think to save. We have had days when we misunderstood each other, and I know there are times I could have loved you more thoughtfully. I am learning. I want you to feel heard, safe, wanted and celebrated — not just on a birthday, but in all the ordinary days after it. Nearly five years in, you are still the person I want to tell everything to. Still the one I look for in a crowd. Still my favourite place to land.</p><div class="sign">Always your Vaibhav. ♡</div><div class="micro" style="color:#e6b85c;margin-top:30px">24 · 12 · 2026 — and still, it is you.</div></div></section>
+<section class="page cover active" aria-label="Cover">
+ <div class="cover-meta"><span>December 24 · A day for you</span><span>Made with love, Vaibhav</span></div>
+ <div class="cover-main">
+  <div class="cover-copy">
+   <div class="kicker">To the girl who makes my favourite memories</div>
+   <h1>PIHU,<em>you make<br>life feel warmer.</em></h1>
+   <p class="cover-deck">A thousand little moments. One person I would choose in every frame.</p>
+   <p class="cover-sub">Not a grand speech. Just the things I notice, the days I keep, and the girl I am still ridiculously lucky to know.</p>
+  </div>
+  <figure class="cover-photo"><img src="assets/Snapchat-439156240.jpg" alt="Pihu in her black dress, smiling with her eyes closed"></figure>
+ </div>
+ <div class="cover-bottom"><span>For my munnu · Always</span><button id="enter">Come in ↗</button><span>Only us</span></div>
+</section>
+
+<section class="page editorial" data-title="A note for you">
+ <div class="text">
+  <div class="number">01 / A NOTE FOR YOU</div>
+  <h2>My favourite<br><i>kind of day.</i></h2>
+  <div class="quote">The best part of an ordinary day is finding you somewhere in it.</div>
+  <p>It is not always a big plan. Sometimes it is a quick meet-up, a shared plate, a familiar smile, or simply getting to sit beside you for a while.</p>
+  <p>I keep these moments because they look small from the outside. To me, they never were.</p>
+  <div class="small-note">A few memories I never want to misplace.</div>
+ </div>
+ <div class="gallery note" data-photos="1015303318,1039065655,1103120490"></div>
+</section>
+
+<section class="page editorial" data-title="More us, less waiting">
+ <div class="text">
+  <div class="number">02 / MORE TIME TOGETHER</div>
+  <h2>Less waiting.<br><i>More us.</i></h2>
+  <p>We went from waiting two or three months to see each other to finding little windows in the middle of life. More meet-ups, more roads, more spontaneous plans.</p>
+  <div class="quote">And sometimes, out of nowhere: “I'm here.”</div>
+  <p>Me taking the detour, making the excuse, showing up near your place. Worth every bit of it.</p>
+ </div>
+ <div class="gallery rhythm" data-photos="109328883,1385220478,1427306449,1701894540"></div>
+</section>
+
+<section class="page editorial" data-title="September">
+ <div class="text">
+  <div class="number">03 / SEPTEMBER · OUR KIND OF DAY</div>
+  <h2>One month.<br><i>A whole story.</i></h2>
+  <p>The long drive to Mount View. Lunch. Sharing ice cream. A tiny pink drop landed in mine and looked suspiciously like a heart. The universe was being dramatic.</p>
+  <p>Then Ganpati lights, pandals, photos, that long hand-in-hand walk, a little drizzle, vada pav, the mall, pizza, donuts and tea on the way home.</p>
+  <div class="quote">If a day could feel like a favourite song, it was that one.</div>
+ </div>
+ <div class="gallery september" data-photos="1389132060,562363471,293040131"></div>
+</section>
+
+<section class="page editorial" data-title="Every version of Pihu">
+ <div class="text">
+  <div class="number">04 / THE MANY VERSIONS OF YOU</div>
+  <h2>One girl.<br><i>Every mood.</i></h2>
+  <p>Childish one minute, bossy the next. Dramatic, moody, caring, emotional, chaotic, shy, quietly confident. I have seen so many versions of you, and every one feels like my person.</p>
+  <p>Formerly Panda. Currently Eepy Cat. Professional sleeper. Occasional menace. Unfairly pretty without even trying.</p>
+  <div class="quote">You never have to be just one version of yourself with me.</div>
+ </div>
+ <div class="gallery moods" data-photos="214695784,1658333250,294607750,1103120490"></div>
+</section>
+
+<section class="page formula-page" data-title="The Pihu formula">
+ <div class="formula-layout">
+  <div>
+   <div class="number">05 / A FIELD GUIDE TO PIHU</div>
+   <h2>The Pihu<br><i>formula.</i></h2>
+   <div class="formula-copy">Not a list of favourites. The combination that makes you, unmistakably you.</div>
+   <div class="clock" aria-label="Time since 15 March 2022">
+    <div class="unit"><strong id="years">—</strong><small>Years</small></div><div class="unit"><strong id="months">—</strong><small>Months</small></div><div class="unit"><strong id="days">—</strong><small>Days</small></div>
+    <div class="unit"><strong id="hours">—</strong><small>Hours</small></div><div class="unit"><strong id="minutes">—</strong><small>Minutes</small></div><div class="unit"><strong id="seconds">—</strong><small>Seconds</small></div>
+   </div>
+  </div>
+  <div>
+   <div class="math-wrap">
+    <div class="equation" id="equation">
+     <span class="line"><span class="integral">∫</span><sub>15·03·2022</sub><sup>now</sup> <span class="accent">(P + V + dM)</span> dt</span>
+     <span class="line">− <span class="integral">∂</span><sub>distance</sub> + <span class="accent">Σ laughter</span></span>
+     <span class="line">= <span class="accent">US(t)</span></span>
+     <span class="line" style="font-size:.68em;color:#d8d1c6">d(US)/dt : still becoming</span>
+    </div>
+   </div>
+   <button class="solve-btn" id="solve">Solve the equation ↗</button>
+  </div>
+ </div>
+ <div class="solution" id="solution" aria-hidden="true">
+  <div class="number">THE ANSWER, IN PLAIN ENGLISH</div>
+  <div class="solved-answer">Pihu + Vaibhav + a million little moments<em>− distance + laughter + choosing each other</em></div>
+  <div class="solution-copy">
+   <p><b>P</b> is Pihu. <b>V</b> is Vaibhav. <b>dM</b> is every tiny memory added along the way.</p>
+   <p>The integral gathers the moments since 15 March 2022. Distance is the waiting, the busy days and the miles we had to work around. Laughter is all the ridiculous, lovely things that make the time ours.</p>
+   <p>And the derivative? It means this isn't a finished answer. It keeps changing as we learn, listen, show up and make new memories.</p>
+   <p style="font:italic 600 clamp(24px,3vw,38px) 'Cormorant Garamond';color:#f0c77d">The answer is us. Still growing. Still worth it.</p>
+  </div>
+  <button class="close-solve" id="closeSolve">Back to the equation ↑</button>
+ </div>
+</section>
+
+<section class="page editorial" data-title="Places that became ours">
+ <div class="text">
+  <div class="number">06 / PLACES THAT BECAME OURS</div>
+  <h2>The place was<br><i>never the point.</i></h2>
+  <p>Bitcoin Cafe may be gone, but the little rituals aren't. Hills, ghats, long drives, quiet corners, random food stops. Wherever we went together started feeling like our place.</p>
+  <div class="quote">Some memories are better left between two people.</div>
+  <p>And some places stay with us long after we have left them.</p>
+ </div>
+ <div class="gallery places" data-photos="2115562444,1526741508,516059259"></div>
+</section>
+
+<section class="page editorial" data-title="The real story">
+ <div class="text">
+  <div class="number">07 / THE REAL STORY</div>
+  <h2>Not every day<br><i>was easy.</i></h2>
+  <p>Busy schedules. Distance. Misunderstandings and little fights — and moments when I could have listened better, understood sooner, or handled things with more care.</p>
+  <p>I'm not going to pretend we got every scene right. We didn't. But we kept showing up, learning each other, and finding our way back. I know I have things to do better, and I want to keep doing that work.</p>
+  <div class="quote">The real story is choosing to understand each other, again.</div>
+ </div>
+ <div class="gallery story" data-photos="2067328088,1427306449,1701894540"></div>
+</section>
+
+<section class="page end" data-title="The part that stays">
+ <div class="end-grid">
+  <figure class="end-image"><img src="assets/Snapchat-439156240.jpg" alt="Pihu in her black dress"></figure>
+  <div class="end-copy">
+   <div class="number">08 / THE PART THAT STAYS</div>
+   <h2>Still my<br>favourite.<em>And it's still you.</em></h2>
+   <p>I love the loud, silly version of us, and the quiet one too — the long drives, the shared food, the comfortable silences, the tiny moments nobody else would think to save. I love that I get to know your many moods: the sleepy Eepy Cat, the dramatic one, the caring one, the girl who can make me laugh when I least expect it.</p>
+   <p style="margin-top:14px">I know I haven't always got everything right. There are times I should have listened first and loved you more thoughtfully. I'm learning, and I hope you always feel how much you matter to me — not only today, but in the ordinary days too.</p>
+   <p style="margin-top:14px">Thank you for being my favourite person to do absolutely nothing and everything with. I hope this next year is gentle with you, full of laughter, and full of reasons to feel loved.</p>
+   <div class="sign">Always your Vaibhav. ♡</div>
+   <div class="small-note">Happy birthday, munnu. · 24 December</div>
+  </div>
+ </div>
+</section>
 </main>
-<nav class="nav"><button id="back" disabled>← Previous</button><span class="hint" id="hint">OPEN THE BOOK</span><button class="next" id="next">Begin →</button></nav>
-<div class="music"><button id="toggle" aria-label="Play or pause music">▶</button></div><audio id="track" loop preload="none" playsinline><source src="Lana%20Del%20Rey%20-%20Brooklyn%20Baby%20(Instrumental).mp3" type="audio/mpeg"></audio></div>
-<div class="butterfly-field" aria-hidden="true"><span>🦋</span><span>🦋</span><span>🦋</span><span>🦋</span></div><div class="lightbox" id="lightbox"><button id="close">Close ×</button><img id="large" alt="A shared memory"></div>
+<nav class="nav" aria-label="Page navigation">
+ <button id="back" disabled>← Previous</button><span class="hint" id="hint">BEGIN</span><button class="next" id="next">Start reading →</button>
+</nav>
+<div class="music"><button id="toggle" aria-label="Play or pause soundtrack" title="Play or pause soundtrack">▶</button></div>
+<audio id="track" loop preload="none" playsinline><source src="Lana%20Del%20Rey%20-%20Brooklyn%20Baby%20(Instrumental).mp3" type="audio/mpeg"></audio>
+</div>
+<div class="butterfly-field" aria-hidden="true"><span>🦋</span><span>🦋</span><span>🦋</span><span>🦋</span></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer"><button id="close">Close ×</button><img id="large" alt="A saved memory"></div>
 <script>
-const files=["Snapchat-1015303318.jpg","Snapchat-1039065655.jpg","Snapchat-1046483623.jpg","Snapchat-1062836070.jpg","Snapchat-109328883.jpg","Snapchat-1103120490.jpg","Snapchat-1196957036.jpg","Snapchat-1216146503.jpg","Snapchat-12541426.jpg","Snapchat-1338436400.jpg","Snapchat-1349080696.jpg","Snapchat-1371798485.jpg","Snapchat-1385220478.jpg","Snapchat-1389132060.jpg","Snapchat-1421210214.jpg","Snapchat-1427306449.jpg","Snapchat-1526741508.jpg","Snapchat-1573743626.jpg","Snapchat-1612574934.jpg","Snapchat-1625065027.jpg","Snapchat-165594601.jpg","Snapchat-1658333250.jpg","Snapchat-1659831405.jpg","Snapchat-1701894540.jpg","Snapchat-1866113325.jpg","Snapchat-1885655549.jpg","Snapchat-1940069539.jpg","Snapchat-1948187720.jpg","Snapchat-1999339071.jpg","Snapchat-2039570887.jpg","Snapchat-204240852.jpg","Snapchat-2067328088.jpg","Snapchat-2091954290.jpg","Snapchat-2115562444.jpg","Snapchat-2142200385.jpg","Snapchat-214695784.jpg","Snapchat-241455923.jpg","Snapchat-256971976.jpg","Snapchat-264086017.jpg","Snapchat-284864014.jpg","Snapchat-293040131.jpg","Snapchat-294607750.jpg","Snapchat-32163929.jpg","Snapchat-422079527.jpg","Snapchat-439156240.jpg","Snapchat-516059259.jpg","Snapchat-538082411.jpg","Snapchat-562363471.jpg","Snapchat-590570892.jpg","Snapchat-632735973.jpg","Snapchat-695834214.jpg","Snapchat-716298579.jpg","Snapchat-725883345.jpg","Snapchat-727814324.jpg","Snapchat-741463850.jpg","Snapchat-751758203.jpg","Snapchat-815336844.jpg","Snapchat-835784512.jpg","Snapchat-867991316.jpg","Snapchat-869463926.jpg","Snapchat-939072823.jpg","Snapchat-970407254.jpg","Snapchat-970542885.jpg","Snapchat-972276770.jpg","Snapchat-991678258.jpg","Snapchat-994603165.jpg"];
-const pages=[...document.querySelectorAll(".page")],back=document.getElementById("back"),next=document.getElementById("next"),hint=document.getElementById("hint"),folio=document.getElementById("folio");let index=0;
-document.querySelectorAll("[data-gallery]").forEach(g=>{const n=Number(g.dataset.gallery),start=n*4,end=Math.min(start+4,files.length);files.slice(start,Math.min(start+3,end)).forEach(name=>{const fig=document.createElement("figure");fig.className="photo";const img=document.createElement("img");img.src="assets/"+encodeURIComponent(name);img.alt="A photograph from our memories";img.loading="eager";img.decoding="async";img.onerror=()=>fig.remove();fig.append(img);fig.addEventListener("click",()=>{document.getElementById("large").src=img.currentSrc||img.src;document.getElementById("lightbox").classList.add("open")});g.append(fig)})});
-let transitionLock=false;function show(n){const target=Math.max(0,Math.min(n,pages.length-1));if(target===index||transitionLock)return;transitionLock=true;const old=pages[index],incoming=pages[target];old.classList.remove("active");old.classList.add("leaving");incoming.classList.add("entering");index=target;setTimeout(()=>{old.classList.remove("leaving");incoming.classList.remove("entering");incoming.classList.add("active");transitionLock=false},250);back.disabled=index===0;next.textContent=index===pages.length-1?"Read again ↻":"Next page →";hint.textContent=index===0?"OPEN THE BOOK":pages[index].dataset.title||"A LITTLE BOOK OF PIHU";folio.textContent=index===0?"A PERSONAL EDITION · 2026":String(index).padStart(2,"0")+" / "+String(pages.length-1).padStart(2,"0")}
+const pages=Array.from(document.querySelectorAll(".page"));
+const back=document.getElementById("back"),next=document.getElementById("next"),hint=document.getElementById("hint");
+let index=0,changing=false;
+const imageAlt={
+ "1015303318":"Pihu in a navy dress and sunglasses",
+ "1039065655":"Pihu in a red outfit by the window",
+ "1103120490":"Pihu enjoying dosa",
+ "109328883":"A happy food stop together",
+ "1385220478":"A playful moment together",
+ "1427306449":"A quiet couple selfie",
+ "1701894540":"A hillside memory together",
+ "1389132060":"A September memory together",
+ "562363471":"A September memory together",
+ "293040131":"A Ganpati celebration together",
+ "214695784":"Pihu in her blue sweater",
+ "1658333250":"A close-up portrait of Pihu",
+ "294607750":"Pihu in a black outfit",
+ "2115562444":"Pihu on the hillside",
+ "1526741508":"A cup of ice cream",
+ "516059259":"A hillside view together",
+ "2067328088":"A shared quiet moment"
+};
+document.querySelectorAll(".gallery").forEach(gallery=>{
+ const ids=(gallery.dataset.photos||"").split(",").filter(Boolean);
+ ids.forEach((id,i)=>{
+  const figure=document.createElement("figure");figure.className="photo";
+  const img=document.createElement("img");img.src="assets/Snapchat-"+id+".jpg";img.alt=imageAlt[id]||"A memory together";img.loading="eager";img.decoding="async";
+  img.onerror=()=>figure.remove();
+  const cap=document.createElement("figcaption");cap.textContent=["A moment worth keeping","Somewhere, with you","One of our little scenes","A favourite frame"][i%4];
+  figure.append(img,cap);
+  figure.addEventListener("click",()=>{document.getElementById("large").src=img.currentSrc||img.src;document.getElementById("lightbox").classList.add("open")});
+  gallery.append(figure);
+ });
+});
+function updateNav(){
+ back.disabled=index===0;
+ next.textContent=index===pages.length-1?"Read again ↻":"Next page →";
+ hint.textContent=index===0?"BEGIN":String(index).padStart(2,"0")+"  /  "+(pages[index].dataset.title||"OUR STORY").toUpperCase();
+}
+function show(n){
+ if(changing)return;
+ const target=Math.max(0,Math.min(n,pages.length-1));
+ if(target===index)return;
+ changing=true;
+ pages[index].classList.remove("active");
+ index=target;
+ pages[index].classList.remove("active");
+ void pages[index].offsetWidth;
+ pages[index].classList.add("active");
+ updateNav();
+ window.setTimeout(()=>{changing=false},370);
+}
 function advance(){show(index===pages.length-1?0:index+1)}
-const originalEquation='<span class="derivative">d(US)/dt</span><span class="mathline"><span class="operator">∫</span><sub>15·03·2022</sub><sup>now</sup> <span class="accent">(P + V + dM)</span> dt</span><span class="mathline">− <span class="operator">∂</span><sub>distance</sub> + <span class="accent">∑ laughter</span></span><span class="mathline">= <span class="accent">US</span></span>';
-document.getElementById("solve").onclick=()=>{const panel=document.getElementById("solution"),eq=document.querySelector(".equation");panel.classList.toggle("open");const open=panel.classList.contains("open");document.getElementById("solve").textContent=open?"CLOSE THE ANSWER ↑":"SOLVE THE EQUATION ↗";if(open){eq.classList.add("revealed");eq.innerHTML='<span class="mathline accent" style="font-size:1.28em">Pihu + Vaibhav + a million little moments</span><span class="mathline">− distance + laughter + choosing each other</span><span class="mathline operator" style="font-size:1.4em">= US. Still becoming. Still worth it.</span>'}else{eq.innerHTML=originalEquation;eq.classList.remove("revealed")}};document.getElementById("enter").onclick=()=>{show(1);play()};back.onclick=()=>show(index-1);next.onclick=advance;document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")advance();if(e.key==="ArrowLeft")show(index-1);if(e.key==="Escape")document.getElementById("lightbox").classList.remove("open")});
-const track=document.getElementById("track"),toggle=document.getElementById("toggle");async function play(){try{await track.play();toggle.textContent="Ⅱ"}catch(e){toggle.textContent="▶"}}toggle.onclick=()=>{if(track.paused)play();else{track.pause();toggle.textContent="▶"}};
-const lb=document.getElementById("lightbox");document.getElementById("close").onclick=()=>lb.classList.remove("open");lb.onclick=e=>{if(e.target===lb)lb.classList.remove("open")};
-let x0=0;document.getElementById("stage").addEventListener("touchstart",e=>x0=e.touches[0].clientX,{passive:true});document.getElementById("stage").addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>60)dx<0?advance():show(index-1)},{passive:true});
-function tick(){const start=new Date(2022,2,15),now=new Date();let y=now.getFullYear()-start.getFullYear(),m=now.getMonth()-start.getMonth(),d=now.getDate()-start.getDate(),h=now.getHours(),mi=now.getMinutes(),s=now.getSeconds();if(s<0){s+=60;mi--}if(mi<0){mi+=60;h--}if(h<0){h+=24;d--}if(d<0){d+=new Date(now.getFullYear(),now.getMonth(),0).getDate();m--}if(m<0){m+=12;y--}document.getElementById("years").textContent=y;document.getElementById("months").textContent=m;document.getElementById("days").textContent=d;document.getElementById("hours").textContent=h;document.getElementById("minutes").textContent=mi;document.getElementById("seconds").textContent=s}
-tick();setInterval(tick,1000);show(0);
-</script></body></html>
+document.getElementById("enter").addEventListener("click",()=>{show(1);playMusic()});
+back.addEventListener("click",()=>show(index-1));
+next.addEventListener("click",advance);
+document.addEventListener("keydown",e=>{
+ if(e.key==="ArrowRight")advance();
+ if(e.key==="ArrowLeft")show(index-1);
+ if(e.key==="Escape"){document.getElementById("lightbox").classList.remove("open");closeSolution()}
+});
+const track=document.getElementById("track"),toggle=document.getElementById("toggle");
+async function playMusic(){try{await track.play();toggle.textContent="Ⅱ"}catch(e){toggle.textContent="▶"}}
+toggle.addEventListener("click",()=>{if(track.paused)playMusic();else{track.pause();toggle.textContent="▶"}});
+const lb=document.getElementById("lightbox");
+document.getElementById("close").addEventListener("click",()=>lb.classList.remove("open"));
+lb.addEventListener("click",e=>{if(e.target===lb)lb.classList.remove("open")});
+let touchStart=0;
+document.getElementById("stage").addEventListener("touchstart",e=>{touchStart=e.touches[0].clientX},{passive:true});
+document.getElementById("stage").addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-touchStart;if(Math.abs(dx)>65)dx<0?advance():show(index-1)},{passive:true});
+const solve=document.getElementById("solve"),solution=document.getElementById("solution"),closeSolve=document.getElementById("closeSolve");
+function openSolution(){solution.classList.add("open");solution.setAttribute("aria-hidden","false");solve.setAttribute("aria-expanded","true")}
+function closeSolution(){solution.classList.remove("open");solution.setAttribute("aria-hidden","true");solve.setAttribute("aria-expanded","false")}
+solve.addEventListener("click",openSolution);
+closeSolve.addEventListener("click",closeSolution);
+function calendarDiff(from,to){
+ let years=to.getFullYear()-from.getFullYear(),months=to.getMonth()-from.getMonth(),days=to.getDate()-from.getDate();
+ if(days<0){const prevMonthDays=new Date(to.getFullYear(),to.getMonth(),0).getDate();days+=prevMonthDays;months--}
+ if(months<0){months+=12;years--}
+ return {years,months,days};
+}
+function tick(){
+ const start=new Date(2022,2,15,0,0,0),now=new Date();
+ let diff=calendarDiff(start,now);
+ const elapsed=Math.max(0,Math.floor((now-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/1000));
+ const hours=Math.floor(elapsed/3600),minutes=Math.floor((elapsed%3600)/60),seconds=elapsed%60;
+ document.getElementById("years").textContent=diff.years;
+ document.getElementById("months").textContent=diff.months;
+ document.getElementById("days").textContent=diff.days;
+ document.getElementById("hours").textContent=String(hours).padStart(2,"0");
+ document.getElementById("minutes").textContent=String(minutes).padStart(2,"0");
+ document.getElementById("seconds").textContent=String(seconds).padStart(2,"0");
+}
+tick();window.setInterval(tick,1000);updateNav();
+</script>
+</body>
+</html>
