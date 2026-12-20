@@ -36,7 +36,7 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
 .cover h1{font:900 clamp(92px,13vw,190px)/.72 "Barlow Condensed";letter-spacing:-.045em;text-transform:uppercase;margin:22px 0 0;color:white}
 .cover h1 em{display:block;color:var(--lime);font:italic 600 clamp(42px,5.4vw,78px)/.95 "Cormorant Garamond";letter-spacing:-.025em;text-transform:none;margin-top:20px}
 .cover-line{font:italic 600 clamp(24px,2.6vw,36px)/1.05 "Cormorant Garamond";color:#f2eee6;max-width:610px;margin:clamp(20px,3vh,34px) 0 0}
-.cover-photo{margin:0;width:100%;height:min(66vh,620px);min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:transparent;position:relative}
+.cover-photo{margin:0;width:100%;height:auto;aspect-ratio:16/9;max-height:min(62vh,600px);min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:transparent;position:relative}
 .cover-photo img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
 .cover-photo:after{content:"";position:absolute;inset:0;border:1px solid #ffffff50;pointer-events:none}
 .cover-bottom{border-top:1px solid #ffffff45;padding-top:12px;color:#efefef}
@@ -170,7 +170,7 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
  .cover h1{font-size:clamp(54px,14vw,90px);line-height:.76;margin-top:15px}
  .cover h1 em{font-size:clamp(28px,7vw,44px);line-height:.9;margin-top:10px}
  .cover-line{font-size:clamp(19px,4.8vw,25px);margin-top:15px}
- .cover-photo{height:100%;min-height:0}
+ .cover-photo{height:100%;min-height:0;aspect-ratio:auto}
  .cover-bottom button{padding:10px 12px;font-size:8px}
  .page{padding:14px 15px}
  .spread{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:10px;padding:13px 15px}
