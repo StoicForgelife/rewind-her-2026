@@ -105,11 +105,138 @@
  .solution.open{max-height:190px;overflow:auto}
  .clock{margin-top:10px}
 }
+
+/* FINAL ART DIRECTION — generous photography, clear hierarchy, no tiny filler */
+:root{--paper:#f3efe6;--ink:#111d31;--red:#a52c48;--rule:#c8c0b3}
+html,body{font-family:"DM Sans",Arial,sans-serif}
+.book{grid-template-rows:46px minmax(0,1fr) 62px}
+.mast{font-size:10px;padding-inline:clamp(16px,3vw,42px)}
+.cover-inner{width:min(1280px,100%)}
+.cover-head,.cover-foot{font-size:10px}
+.cover-title{grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);column-gap:clamp(26px,5vw,80px)}
+.cover-title .overline{font-size:11px;letter-spacing:.18em;margin-bottom:25px}
+.cover-title h1{font-size:clamp(76px,10.5vw,158px);line-height:.82;letter-spacing:-.095em}
+.cover-art{height:min(68vh,610px);overflow:hidden}
+.cover-art img{object-fit:cover;object-position:center 38%;border:10px solid #fff;box-shadow:0 26px 65px #101b2d30}
+.cover-deck{margin-top:clamp(24px,4vh,48px)}
+.cover-deck p{font-size:clamp(27px,3.6vw,48px);max-width:850px}
+.enter{font-size:11px;padding:15px 22px;letter-spacing:.15em}
+.editorial{gap:clamp(28px,5vw,90px);padding-inline:clamp(28px,5vw,88px)}
+.text{flex-basis:34%;max-width:490px;gap:clamp(16px,2.3vh,27px)}
+.number{font-size:11px;letter-spacing:.18em}
+.text h2{font-size:clamp(54px,6.6vw,96px);line-height:.86}
+.text p{font-size:clamp(16px,1.35vw,19px);line-height:1.58}
+.quote{font-size:clamp(24px,2.65vw,36px);line-height:1.16}
+.micro{font-size:10px}
+.gallery{height:min(78vh,760px);gap:clamp(12px,1.5vw,20px);max-width:1100px}
+.photo{background:transparent;box-shadow:none;overflow:visible}
+.photo img{object-fit:contain;background:#fff;border:9px solid #fff;box-shadow:0 14px 34px #101b2d20}
+.photo:hover{outline:0;transform:translateY(-5px) rotate(0)!important;transition:transform .2s ease}
+.gallery[data-gallery="0"]{grid-template-columns:1.12fr .88fr;grid-template-rows:1fr 1fr}
+.gallery[data-gallery="0"] .photo:first-child{grid-row:span 2}
+.gallery[data-gallery="0"] .photo:nth-child(2){transform:translate(7%,4%)}
+.gallery[data-gallery="0"] .photo:nth-child(3){transform:translate(-4%,-5%)}
+.gallery[data-gallery="1"]{grid-template-columns:1fr 1.15fr 1fr;grid-template-rows:1fr}
+.gallery[data-gallery="1"] .photo:nth-child(1){height:72%;align-self:end;transform:translateY(-5%)}
+.gallery[data-gallery="1"] .photo:nth-child(2){height:100%;transform:translateY(3%)}
+.gallery[data-gallery="1"] .photo:nth-child(3){height:80%;align-self:center;transform:translateY(-8%)}
+.gallery[data-gallery="2"]{grid-template-columns:1.1fr .9fr;grid-template-rows:1fr 1fr}
+.gallery[data-gallery="2"] .photo:first-child{grid-row:span 2}
+.gallery[data-gallery="2"] .photo:nth-child(2){transform:translate(5%,7%)}
+.gallery[data-gallery="2"] .photo:nth-child(3){transform:translate(-8%,-6%)}
+.gallery[data-gallery="3"]{grid-template-columns:.85fr 1.15fr;grid-template-rows:1fr 1fr}
+.gallery[data-gallery="3"] .photo:first-child{grid-row:span 2}
+.gallery[data-gallery="3"] .photo:nth-child(2){transform:translate(7%,6%)}
+.gallery[data-gallery="3"] .photo:nth-child(3){transform:translate(-7%,-7%)}
+.gallery[data-gallery="4"]{grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr}
+.gallery[data-gallery="4"] .photo:nth-child(1){height:82%;align-self:center;transform:translateY(6%)}
+.gallery[data-gallery="4"] .photo:nth-child(2){height:100%;transform:translateY(-4%)}
+.gallery[data-gallery="4"] .photo:nth-child(3){height:76%;align-self:center;transform:translateY(8%)}
+.gallery[data-gallery="5"]{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.gallery[data-gallery="5"] .photo:first-child{grid-row:span 2}
+.gallery[data-gallery="5"] .photo:nth-child(2){transform:translate(6%,8%)}
+.gallery[data-gallery="5"] .photo:nth-child(3){transform:translate(-8%,-6%)}
+.gallery[data-gallery="6"]{grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr}
+.gallery[data-gallery="6"] .photo:nth-child(1){height:76%;align-self:end}
+.gallery[data-gallery="6"] .photo:nth-child(2){height:100%;transform:translateY(-3%)}
+.gallery[data-gallery="6"] .photo:nth-child(3){height:82%;align-self:center;transform:translateY(7%)}
+.formula-page{padding:clamp(24px,4vh,48px) clamp(28px,5vw,88px)}
+.formula-layout{gap:clamp(32px,5vw,80px)}
+.formula-layout h2{font-size:clamp(60px,7vw,100px)}
+.formula-copy{font-size:clamp(23px,2.5vw,34px)}
+.equation{font-size:clamp(25px,2.8vw,38px);padding:22px 0;line-height:1.24}
+.solve-btn{font-size:11px;padding:14px 20px}
+.solution{font-size:clamp(14px,1.2vw,17px);line-height:1.62}
+.solution.open{max-height:360px}
+.clock{gap:clamp(15px,2vw,25px);margin-top:26px}
+.unit strong{font-size:clamp(25px,2.4vw,34px)}
+.unit small{font-size:9px}
+.end{background:#111d31;color:#f3efe6}
+.end-inner{max-width:980px}
+.end h2{font-size:clamp(68px,10vw,142px);line-height:.84;letter-spacing:-.095em;margin:30px 0}
+.end p{font-size:clamp(21px,2.25vw,32px);line-height:1.42;max-width:900px}
+.sign{font-size:clamp(27px,3vw,40px);margin-top:34px;color:#f0c779}
+.end .number{font-size:11px;letter-spacing:.2em}
+.nav{padding:8px clamp(12px,2vw,24px)}
+.nav button{font-size:11px;padding:12px 18px}
+.hint{font-size:10px}
+.page.entering{animation:pageIn .22s cubic-bezier(.2,.7,.2,1) both}
+.page.leaving{animation:pageOut .16s ease both}
+.butterfly-field span{filter:drop-shadow(0 2px 3px #0002);opacity:.56}
+@media(max-width:760px){
+ .book{grid-template-rows:40px minmax(0,1fr) 56px}
+ .mast{font-size:8px}
+ .cover-title{gap:8px}
+ .cover-title .overline{font-size:9px;margin:0}
+ .cover-title h1{font-size:clamp(54px,14vw,90px);line-height:.84}
+ .cover-art{height:37vh;max-height:350px;margin:10px 0}
+ .cover-art img{border-width:7px;object-position:center 38%}
+ .cover-deck{margin-top:8px}
+ .cover-deck p{font-size:clamp(21px,5.8vw,29px)}
+ .editorial{gap:12px;padding:15px 17px}
+ .text{gap:9px;max-width:none}
+ .number{font-size:9px}
+ .text h2{font-size:clamp(38px,10vw,59px);line-height:.88}
+ .text p{font-size:clamp(12px,3.25vw,15px);line-height:1.42}
+ .quote{font-size:clamp(18px,4.8vw,23px);line-height:1.13}
+ .micro{font-size:8px}
+ .gallery{height:43vh;gap:7px}
+ .photo img{border-width:5px}
+ .formula-page{padding:16px 18px}
+ .formula-layout{gap:10px}
+ .formula-layout h2{font-size:clamp(45px,11vw,70px);margin:8px 0}
+ .formula-copy{font-size:clamp(17px,4.5vw,21px)}
+ .equation{font-size:clamp(20px,5.4vw,28px);padding:10px 0}
+ .solve-btn{font-size:9px;padding:10px 13px}
+ .solution{font-size:clamp(10px,2.9vw,12px);line-height:1.35}
+ .solution.open{max-height:29vh}
+ .clock{gap:10px;margin-top:10px}
+ .unit strong{font-size:20px}
+ .unit small{font-size:7px}
+ .end{padding:20px}
+ .end h2{font-size:clamp(54px,14vw,88px);margin:20px 0}
+ .end p{font-size:clamp(16px,4.3vw,20px);line-height:1.38}
+ .sign{font-size:25px;margin-top:24px}
+ .nav button{font-size:9px;padding:9px 11px}
+ .hint{font-size:7px}
+}
+@media(max-height:720px) and (min-width:761px){
+ .editorial{padding-block:16px}
+ .text{gap:10px}
+ .text h2{font-size:clamp(44px,5.2vw,70px)}
+ .text p{font-size:14px}
+ .gallery{height:72vh}
+ .formula-page{padding-block:14px}
+ .formula-layout h2{font-size:60px}
+ .solution.open{max-height:220px;overflow:auto}
+ .end p{font-size:21px}
+}
+
 </style></head>
 <body><div class="book">
 <header class="mast"><span>A LITTLE BOOK OF PIHU</span><span id="folio">A PERSONAL EDITION · 2026</span></header>
 <main class="stage" id="stage">
-<section class="page cover active"><div class="cover-inner"><div class="cover-head"><span>For Pihu · December 24</span><span>One of one · Personal edition</span></div><div class="cover-title"><div class="overline">A birthday letter · written just for you</div><div class="cover-art"><img src="assets/Snapchat-439156240.jpg" alt="Pihu in her black dress"><img src="assets/Snapchat-1039065655.jpg" alt="A shared memory"><img src="assets/Snapchat-1046483623.jpg" alt="Another favourite moment"></div><h1>PIHU,<br><em>in every frame.</em></h1><div class="cover-deck"><p>For the girl who made ordinary days feel like ours.</p><small></small></div></div><div class="cover-foot"><span>Made with love, Vaibhav</span><button class="enter" id="enter">Open the book ↗</button><span>December 2026</span></div></div></section>
+<section class="page cover active"><div class="cover-inner"><div class="cover-head"><span>For Pihu · December 24</span><span>One of one · Personal edition</span></div><div class="cover-title"><div class="overline">A little love letter · for the girl I keep choosing</div><div class="cover-art"><img src="assets/Snapchat-439156240.jpg" alt="Pihu in her black dress"><img src="assets/Snapchat-1039065655.jpg" alt="A shared memory"><img src="assets/Snapchat-1046483623.jpg" alt="Another favourite moment"></div><h1>PIHU,<br><em>in every frame.</em></h1><div class="cover-deck"><p>A whole little world, and somehow every road leads back to you.</p><small></small></div></div><div class="cover-foot"><span>Made with love, Vaibhav</span><button class="enter" id="enter">Open the book ↗</button><span>December 2026</span></div></div></section>
 <section class="page editorial" data-title="The opening note"><div class="text"><div class="number">01 / A NOTE FOR YOU</div><h2>For my <i>munnu.</i></h2><div class="quote">If I could keep one thing from this year, it would be the feeling of being with you.</div><p>Not every day was perfect. But the ordinary ones became worth remembering because you were part of them. These pages are little pieces of that.</p><div class="micro">A small archive. A very big place in my heart.</div></div><div class="gallery" data-gallery="0"></div></section>
 <section class="page editorial" data-title="More time together"><div class="text"><div class="number">02 / MORE TIME TOGETHER</div><h2>Less waiting.<br><i>More us.</i></h2><p>We went from waiting two or three months to see each other to finding more little windows in the middle of life. More meetups, more roads, more spontaneous plans.</p><div class="quote">And sometimes, out of nowhere: “I'm here.”</div><p>Me taking the detour, making the excuse, showing up near your place. Worth it. Every time.</p></div><div class="gallery" data-gallery="1"></div></section>
 <section class="page editorial" data-title="September"><div class="text"><div class="number">03 / SEPTEMBER, OUR KIND OF DAY</div><h2>One month.<br><i>A whole story.</i></h2><p>The long drive to Mount View. Lunch. Sharing ice cream. A tiny pink drop landed in mine and looked suspiciously like a heart. The universe was being dramatic.</p><p>Then Ganpati lights, pandals, photos, that long hand-in-hand walk, a little drizzle, vada pav, the mall, pizza, donuts and tea on the way home.</p><div class="quote">If a day could feel like a favourite song, it was that one.</div></div><div class="gallery" data-gallery="2"></div></section>
@@ -118,15 +245,15 @@
 <section class="page editorial" data-title="Places that became ours"><div class="text"><div class="number">06 / PLACES THAT BECAME OURS</div><h2>The place was <i>never the point.</i></h2><p>Bitcoin Cafe may be gone, but the little rituals aren't. Hills, ghats, long drives, quiet corners, random food stops. Wherever we went together started feeling like our place.</p><div class="quote">Some memories are better left between two people.</div></div><div class="gallery" data-gallery="5"></div></section>
 <section class="page formula-page" data-title="The us formula"><div class="formula-layout"><div><div class="number">07 / THE US FORMULA · SINCE 15 MARCH 2022</div><h2>Time passes.<br><i>We remain.</i></h2><div class="formula-copy">One beginning. A ridiculous number of little moments since.</div><div class="clock"><div class="unit"><strong id="years">—</strong><small>Years</small></div><div class="unit"><strong id="months">—</strong><small>Months</small></div><div class="unit"><strong id="days">—</strong><small>Days</small></div><div class="unit"><strong id="hours">—</strong><small>Hours</small></div><div class="unit"><strong id="minutes">—</strong><small>Minutes</small></div><div class="unit"><strong id="seconds">—</strong><small>Seconds</small></div></div></div><div><div class="equation"><span class="derivative">d(US)/dt</span><span class="mathline"><span class="operator">∫</span><sub>15·03·2022</sub><sup>now</sup> <span class="accent">(P + V + dM)</span> dt</span><span class="mathline">− <span class="operator">∂</span><sub>distance</sub> + <span class="accent">∑ laughter</span></span><span class="mathline">= <span class="accent">US</span></span></div><button class="solve-btn" id="solve">SOLVE THE EQUATION ↗</button><div class="solution" id="solution"><p><b>P</b> = Pihu. <b>V</b> = Vaibhav. <b>dM</b> = every tiny memory added along the way.</p><p>The integral means all those moments, collected from 15 March 2022 until now. The distance term represents the hard part — the waiting, busy days and miles between us. The laughter term adds back the ridiculous, joyful bits that make the story ours.</p><p><b>And the derivative?</b> It says this is still changing with time. Not a perfect constant — a relationship we keep building, one moment at a time. The answer is simply: <b>US.</b></p></div></div></div></section>
 <section class="page editorial" data-title="The real story"><div class="text"><div class="number">08 / THE REAL STORY</div><h2>Not every day <i>was easy.</i></h2><p>Busy schedules. Distance. Misunderstandings and little fights — and moments when I could have listened better, understood you sooner, or handled things with more care.</p><p>I'm not going to pretend we got every scene right. We didn't. But we kept showing up, learning each other, and finding our way back. I want to keep getting better at that.</p><div class="quote">The real story is choosing to understand each other, again.</div></div><div class="gallery" data-gallery="6"></div></section>
-<section class="page end" data-title="The last page"><div class="end-inner"><div class="number" style="color:#e6b85c;font-size:12px">09 / THE PART THAT STAYS</div><h2>Still my<br>favourite.</h2><p>You have seen me on my best days and on the days I was still figuring myself out. You have made ordinary evenings feel like somewhere I wanted to stay, and small moments feel worth keeping forever. I know we have not got every moment right. I know I have things to learn, ways to listen better, and love to show more carefully. But after all this time, I still look at you and feel lucky that life gave me you. If I could keep one feeling from every year, it would be this one: being yours, and knowing you are mine.</p><div class="sign">Always your Vaibhav. ♡</div><div class="micro" style="color:#e6b85c;margin-top:30px">24 · 12 · 2026 — and still, it is you.</div></div></section>
+<section class="page end" data-title="The last page"><div class="end-inner"><div class="number" style="color:#e6b85c;font-size:12px">09 / THE PART THAT STAYS</div><h2>Still my<br>favourite.</h2><p>I still think about the little things: your sleepy face, the way a simple plan turns into an entire day, your laugh when something catches you off guard, and how you can make me miss you even just after saying goodbye. I love the loud, silly version of us, and the quiet one too — the long drives, the shared food, the comfortable silence, the tiny moments nobody else would think to save. We have had days when we misunderstood each other, and I know there are times I could have loved you more thoughtfully. I am learning. I want you to feel heard, safe, wanted and celebrated — not just on a birthday, but in all the ordinary days after it. Nearly five years in, you are still the person I want to tell everything to. Still the one I look for in a crowd. Still my favourite place to land.</p><div class="sign">Always your Vaibhav. ♡</div><div class="micro" style="color:#e6b85c;margin-top:30px">24 · 12 · 2026 — and still, it is you.</div></div></section>
 </main>
 <nav class="nav"><button id="back" disabled>← Previous</button><span class="hint" id="hint">OPEN THE BOOK</span><button class="next" id="next">Begin →</button></nav>
 <div class="music"><button id="toggle" aria-label="Play or pause music">▶</button></div><audio id="track" loop preload="none" playsinline><source src="Lana%20Del%20Rey%20-%20Brooklyn%20Baby%20(Instrumental).mp3" type="audio/mpeg"></audio></div>
-<div class="butterfly-field" aria-hidden="true"><span>🦋</span><span>🦋</span><span>🦋</span><span>🦋</span><span>🦋</span></div><div class="lightbox" id="lightbox"><button id="close">Close ×</button><img id="large" alt="A shared memory"></div>
+<div class="butterfly-field" aria-hidden="true"><span>🦋</span><span>🦋</span><span>🦋</span><span>🦋</span></div><div class="lightbox" id="lightbox"><button id="close">Close ×</button><img id="large" alt="A shared memory"></div>
 <script>
 const files=["Snapchat-1015303318.jpg","Snapchat-1039065655.jpg","Snapchat-1046483623.jpg","Snapchat-1062836070.jpg","Snapchat-109328883.jpg","Snapchat-1103120490.jpg","Snapchat-1196957036.jpg","Snapchat-1216146503.jpg","Snapchat-12541426.jpg","Snapchat-1338436400.jpg","Snapchat-1349080696.jpg","Snapchat-1371798485.jpg","Snapchat-1385220478.jpg","Snapchat-1389132060.jpg","Snapchat-1421210214.jpg","Snapchat-1427306449.jpg","Snapchat-1526741508.jpg","Snapchat-1573743626.jpg","Snapchat-1612574934.jpg","Snapchat-1625065027.jpg","Snapchat-165594601.jpg","Snapchat-1658333250.jpg","Snapchat-1659831405.jpg","Snapchat-1701894540.jpg","Snapchat-1866113325.jpg","Snapchat-1885655549.jpg","Snapchat-1940069539.jpg","Snapchat-1948187720.jpg","Snapchat-1999339071.jpg","Snapchat-2039570887.jpg","Snapchat-204240852.jpg","Snapchat-2067328088.jpg","Snapchat-2091954290.jpg","Snapchat-2115562444.jpg","Snapchat-2142200385.jpg","Snapchat-214695784.jpg","Snapchat-241455923.jpg","Snapchat-256971976.jpg","Snapchat-264086017.jpg","Snapchat-284864014.jpg","Snapchat-293040131.jpg","Snapchat-294607750.jpg","Snapchat-32163929.jpg","Snapchat-422079527.jpg","Snapchat-439156240.jpg","Snapchat-516059259.jpg","Snapchat-538082411.jpg","Snapchat-562363471.jpg","Snapchat-590570892.jpg","Snapchat-632735973.jpg","Snapchat-695834214.jpg","Snapchat-716298579.jpg","Snapchat-725883345.jpg","Snapchat-727814324.jpg","Snapchat-741463850.jpg","Snapchat-751758203.jpg","Snapchat-815336844.jpg","Snapchat-835784512.jpg","Snapchat-867991316.jpg","Snapchat-869463926.jpg","Snapchat-939072823.jpg","Snapchat-970407254.jpg","Snapchat-970542885.jpg","Snapchat-972276770.jpg","Snapchat-991678258.jpg","Snapchat-994603165.jpg"];
 const pages=[...document.querySelectorAll(".page")],back=document.getElementById("back"),next=document.getElementById("next"),hint=document.getElementById("hint"),folio=document.getElementById("folio");let index=0;
-document.querySelectorAll("[data-gallery]").forEach(g=>{const n=Number(g.dataset.gallery),start=n*4,end=Math.min(start+4,files.length);files.slice(start,end).forEach(name=>{const fig=document.createElement("figure");fig.className="photo";const img=document.createElement("img");img.src="assets/"+encodeURIComponent(name);img.alt="A photograph from our memories";img.loading="eager";img.decoding="async";img.onerror=()=>fig.remove();fig.append(img);fig.addEventListener("click",()=>{document.getElementById("large").src=img.currentSrc||img.src;document.getElementById("lightbox").classList.add("open")});g.append(fig)})});
+document.querySelectorAll("[data-gallery]").forEach(g=>{const n=Number(g.dataset.gallery),start=n*4,end=Math.min(start+4,files.length);files.slice(start,Math.min(start+3,end)).forEach(name=>{const fig=document.createElement("figure");fig.className="photo";const img=document.createElement("img");img.src="assets/"+encodeURIComponent(name);img.alt="A photograph from our memories";img.loading="eager";img.decoding="async";img.onerror=()=>fig.remove();fig.append(img);fig.addEventListener("click",()=>{document.getElementById("large").src=img.currentSrc||img.src;document.getElementById("lightbox").classList.add("open")});g.append(fig)})});
 let transitionLock=false;function show(n){const target=Math.max(0,Math.min(n,pages.length-1));if(target===index||transitionLock)return;transitionLock=true;const old=pages[index],incoming=pages[target];old.classList.remove("active");old.classList.add("leaving");incoming.classList.add("entering");index=target;setTimeout(()=>{old.classList.remove("leaving");incoming.classList.remove("entering");incoming.classList.add("active");transitionLock=false},250);back.disabled=index===0;next.textContent=index===pages.length-1?"Read again ↻":"Next page →";hint.textContent=index===0?"OPEN THE BOOK":pages[index].dataset.title||"A LITTLE BOOK OF PIHU";folio.textContent=index===0?"A PERSONAL EDITION · 2026":String(index).padStart(2,"0")+" / "+String(pages.length-1).padStart(2,"0")}
 function advance(){show(index===pages.length-1?0:index+1)}
 const originalEquation='<span class="derivative">d(US)/dt</span><span class="mathline"><span class="operator">∫</span><sub>15·03·2022</sub><sup>now</sup> <span class="accent">(P + V + dM)</span> dt</span><span class="mathline">− <span class="operator">∂</span><sub>distance</sub> + <span class="accent">∑ laughter</span></span><span class="mathline">= <span class="accent">US</span></span>';
