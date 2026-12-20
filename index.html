@@ -226,6 +226,20 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
  .butterfly-field{display:none}
 }
+
+/* Critical page-state fix: only the selected page may participate in layout. */
+.page:not(.active){display:none!important;visibility:hidden!important;pointer-events:none!important}
+.page.active{visibility:visible!important;pointer-events:auto}
+.page.cover.active{display:flex!important}
+.page.editorial.active{display:grid!important}
+.page.formula-page.active,.page.end.active{display:flex!important}
+/* Preserve every photograph's native shape; no dark letterbox panels or forced crops. */
+.gallery{min-width:0;min-height:0;overflow:hidden}
+.photo{display:flex;align-items:center;justify-content:center;background:transparent!important;box-shadow:none!important;overflow:hidden}
+.photo img{display:block;width:auto!important;height:auto!important;max-width:100%;max-height:100%;object-fit:contain!important;object-position:center;background:transparent!important;border:0!important;box-shadow:0 10px 28px #101b3120}
+.cover-photo{aspect-ratio:16/9;height:auto;max-height:min(58vh,560px);min-height:0;background:transparent;box-shadow:0 24px 60px #111d3128}
+.cover-photo img{width:100%;height:100%;object-fit:contain}
+
 </style>
 </head>
 <body>
@@ -241,7 +255,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
    <p class="cover-deck">A thousand little moments. One person I would choose in every frame.</p>
    <p class="cover-sub">Not a grand speech. Just the things I notice, the days I keep, and the girl I am still ridiculously lucky to know.</p>
   </div>
-  <figure class="cover-photo"><img src="assets/Snapchat-439156240.jpg" alt="Pihu in her black dress, smiling with her eyes closed"></figure>
+  <figure class="cover-photo"><img src="assets/Pihu-hero-black-dress.webp" alt="Pihu in her black dress, smiling with her eyes closed"></figure>
  </div>
  <div class="cover-bottom"><span>For my munnu · Always</span><button id="enter">Come in ↗</button><span>Only us</span></div>
 </section>
@@ -351,7 +365,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
 <section class="page end" data-title="The part that stays">
  <div class="end-grid">
-  <figure class="end-image"><img src="assets/Snapchat-439156240.jpg" alt="Pihu in her black dress"></figure>
+  <figure class="end-image"><img src="assets/Snapchat-538082411.jpg" alt="Pihu in a quiet outdoor moment"></figure>
   <div class="end-copy">
    <div class="number">08 / THE PART THAT STAYS</div>
    <h2>Still my<br>favourite.<em>And it's still you.</em></h2>
