@@ -6,6 +6,21 @@
 @media(max-width:600px){.top{height:45px;flex-basis:45px;padding:0 14px}.screen{padding:28px 22px 22px;justify-content:center}.screen h1,.screen h2{font-size:clamp(43px,13vw,68px);margin:14px 0 18px}.screen .lead{font-size:16px}.cover h1{font-size:clamp(43px,13vw,66px)}.gramophone{transform:scale(.83);margin:0 auto 12px;height:125px}.nav{height:68px;flex-basis:68px;padding:8px 12px max(10px,env(safe-area-inset-bottom))}.nav button{min-width:76px;padding:11px 14px;font-size:13px}.nav .hint{font-size:8px}.tiles{gap:8px}.tile{min-height:105px;padding:12px}.tile b{font-size:clamp(20px,6vw,28px)}.music{top:51px;right:9px}.music span{font-size:7px}.fact{margin-top:18px}}
 @media(max-height:680px){.screen{padding-top:16px;padding-bottom:12px}.gramophone{transform:scale(.68);height:100px;margin:0 auto 2px}.cover h1{font-size:clamp(40px,9vw,72px)}.screen h1,.screen h2{font-size:clamp(39px,8vw,70px)}.screen .lead{font-size:14px}.tiles{margin-top:12px}.tile{min-height:85px}.nav{height:62px;flex-basis:62px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* REWIND photo story */
+.photo-wall{width:min(100%,980px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(62px,9vw,112px);gap:8px;margin:24px auto 0}
+.photo-wall figure{margin:0;position:relative;overflow:hidden;border-radius:3px;background:#17213a;isolation:isolate}
+.photo-wall img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.08);transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .5s}
+.photo-wall figure:hover img{transform:scale(1.06);filter:saturate(1.2)}
+.photo-wall figure:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#080b1499);pointer-events:none}
+.photo-wall .wide{grid-column:span 5;grid-row:span 2}.photo-wall .tall{grid-column:span 3;grid-row:span 3}.photo-wall .small{grid-column:span 2;grid-row:span 1}.photo-wall .mid{grid-column:span 4;grid-row:span 2}
+.photo-wall .caption{position:absolute;z-index:2;left:10px;bottom:9px;font:8px 'DM Mono';letter-spacing:.12em;text-transform:uppercase;color:white;text-shadow:0 1px 8px #000}
+.photo-wall .photo-count{position:absolute;right:9px;top:8px;z-index:2;font:8px 'DM Mono';color:#fff;background:#080b1499;padding:5px 7px}
+.scene-paper .photo-wall figure{background:#dce2f8}.scene-lime .photo-wall figure{background:#101426}
+.photo-wall img{cursor:zoom-in}
+.photo-lightbox{position:fixed;inset:0;z-index:100;background:#050711f2;display:none;align-items:center;justify-content:center;padding:22px;backdrop-filter:blur(12px)}
+.photo-lightbox.open{display:flex}.photo-lightbox img{max-width:min(92vw,1100px);max-height:86vh;object-fit:contain;box-shadow:0 20px 80px #0009}.photo-lightbox button{position:absolute;top:18px;right:20px;border:1px solid #ffffff55;background:#10182b;color:white;border-radius:30px;padding:12px 16px}
+@media(max-width:600px){.photo-wall{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(62px,17vw,100px);gap:6px;margin-top:16px}.photo-wall .wide{grid-column:span 4;grid-row:span 2}.photo-wall .tall{grid-column:span 2;grid-row:span 3}.photo-wall .small{grid-column:span 2;grid-row:span 1}.photo-wall .mid{grid-column:span 3;grid-row:span 2}.photo-wall .caption{font-size:7px;left:7px;bottom:6px}}
 </style></head><body><div class="grain"></div><div class="app">
 <header class="top"><span class="brand">REWIND — HER 2026</span><span class="counter" id="counter">INTRO / 08</span></header><div class="progress" id="progress"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <main class="stage" id="stage">
@@ -26,4 +41,26 @@ const screens=[...document.querySelectorAll('.screen')],progress=[...document.qu
 function show(n){const old=screens[index];old.classList.remove('active');if(old!==screens[n])old.classList.add('exit-left');index=n;screens.forEach((s,i)=>{if(i!==n){s.classList.remove('active');if(i!==n)s.classList.remove('exit-left')}});screens[n].classList.add('active');counter.textContent=(index===0?'INTRO':String(index).padStart(2,'0')+' / 07');progress.forEach((p,i)=>p.classList.toggle('done',i<index));back.disabled=index===0;next.textContent=index===screens.length-1?'REPLAY ↻':'NEXT →';hint.textContent=index===0?'TAP TO BEGIN':screens[index].dataset.name; }
 async function playAudio(){try{await track.play();toggle.textContent='Ⅱ';audioStatus.textContent='PLAYING'}catch(e){toggle.textContent='▶';audioStatus.textContent='TAP TO PLAY';}}
 function begin(){show(1);playAudio()}enter.addEventListener('click',begin);back.addEventListener('click',()=>show(Math.max(0,index-1)));next.addEventListener('click',()=>{if(index===screens.length-1)show(0);else show(index+1)});toggle.addEventListener('click',()=>{if(track.paused)playAudio();else{track.pause();toggle.textContent='▶';audioStatus.textContent='PAUSED'}});track.addEventListener('playing',()=>{toggle.textContent='Ⅱ';audioStatus.textContent='NOW PLAYING'});track.addEventListener('error',()=>{audioStatus.textContent='AUDIO UNAVAILABLE'});document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&index<screens.length-1)show(index+1);if(e.key==='ArrowLeft'&&index>0)show(index-1)});show(0);
+</script>
+<div class="photo-lightbox" id="photoLightbox"><button type="button" id="closePhoto">CLOSE ✕</button><img id="lightboxImage" alt="A memory from our year"></div>
+<script>
+(()=>{
+const data={"files":["Snapchat-1015303318.jpg","Snapchat-1062836070.jpg","Snapchat-1103120490.jpg","Snapchat-1216146503.jpg","Snapchat-1338436400.jpg","Snapchat-1349080696.jpg","Snapchat-1389132060.jpg","Snapchat-1421210214.jpg","Snapchat-1427306449.jpg","Snapchat-1526741508.jpg","Snapchat-1573743626.jpg","Snapchat-1612574934.jpg","Snapchat-1625065027.jpg","Snapchat-1701894540.jpg","Snapchat-1866113325.jpg","Snapchat-1940069539.jpg","Snapchat-1999339071.jpg","Snapchat-2039570887.jpg","Snapchat-204240852.jpg","Snapchat-2067328088.jpg","Snapchat-2091954290.jpg","Snapchat-2142200385.jpg","Snapchat-256971976.jpg","Snapchat-264086017.jpg","Snapchat-293040131.jpg","Snapchat-422079527.jpg","Snapchat-439156240.jpg","Snapchat-538082411.jpg","Snapchat-562363471.jpg","Snapchat-632735973.jpg","Snapchat-716298579.jpg","Snapchat-725883345.jpg","Snapchat-727814324.jpg","Snapchat-741463850.jpg","Snapchat-751758203.jpg","Snapchat-835784512.jpg","Snapchat-869463926.jpg","Snapchat-970542885.jpg","Snapchat-972276770.jpg","Snapchat-991678258.jpg","Snapchat-994603165.jpg"],"groups":[{"selector":"[data-name=\"MORE US\"]","label":"THE YEAR IN FRAMES","start":0,"count":8},{"selector":"[data-name=\"SEPTEMBER\"]","label":"SEPTEMBER, ON FILM","start":8,"count":8},{"selector":"[data-name=\"PIHU FILES\"]","label":"THE MANY MOODS OF PIHU","start":16,"count":9},{"selector":"[data-name=\"MAIN CHARACTER\"]","label":"THE MAIN CHARACTER","start":25,"count":8},{"selector":"[data-name=\"THE PART THAT STAYS\"]","label":"STILL OUR FAVOURITE STORY","start":33,"count":8}]};
+const make=(group)=>{
+ const section=document.querySelector(group.selector); if(!section)return;
+ const wall=document.createElement('div'); wall.className='photo-wall';
+ const title=document.createElement('div'); title.className='mono'; title.textContent=group.label; title.style.marginTop='25px'; section.appendChild(title);
+ data.files.slice(group.start,group.start+group.count).forEach((name,i)=>{
+  const fig=document.createElement('figure'); fig.className=['wide','tall','mid','small'][i%4];
+  const img=document.createElement('img'); img.src='assets/'+name; img.alt='A moment from 2026'; img.loading='lazy'; img.decoding='async';
+  const cap=document.createElement('span'); cap.className='caption'; cap.textContent=['ON REPLAY','LITTLE MOMENTS','US, UNFILTERED','KEPT FOREVER'][i%4];
+  const num=document.createElement('span'); num.className='photo-count'; num.textContent=String(group.start+i+1).padStart(2,'0')+' / 41';
+  fig.append(img,cap,num); fig.addEventListener('click',()=>{document.getElementById('lightboxImage').src=img.src;document.getElementById('photoLightbox').classList.add('open')}); wall.appendChild(fig);
+ });
+ section.appendChild(wall);
+};
+data.groups.forEach(make);
+const lb=document.getElementById('photoLightbox'); document.getElementById('closePhoto').onclick=()=>lb.classList.remove('open'); lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+})();
 </script></body></html>
