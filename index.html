@@ -303,6 +303,21 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
  .end .sign{font-size:19px}
 }
 
+
+/* Keep the finale balanced at laptop and phone heights. */
+.end h2{font-size:clamp(68px,7.8vw,112px)!important;line-height:.82!important;margin:12px 0 15px}
+.end p{font-size:clamp(17px,1.55vw,22px)!important;line-height:1.3!important;margin-bottom:9px}
+.end .sign{margin-top:12px}
+@media(max-width:760px){
+ .end-layout{grid-template-columns:1fr!important;grid-template-rows:auto minmax(0,1fr);gap:10px}
+ .end-collage{height:auto!important;grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:4px}
+ .end-shot{aspect-ratio:16/9;min-height:0}
+ .end-copy{max-height:100%;overflow:auto;padding:0 2px}
+ .end h2{font-size:clamp(44px,10vw,66px)!important;line-height:.8!important;margin:8px 0 10px}
+ .end p{font-size:clamp(13px,3.3vw,16px)!important;line-height:1.25!important}
+ .end .sign{font-size:20px;margin-top:8px}
+}
+
 </style>
 </head>
 <body>
