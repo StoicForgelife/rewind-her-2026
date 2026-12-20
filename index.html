@@ -626,6 +626,65 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
  .end .sign{font-size:17px!important}
 }
 
+
+/* FULL-BLEED BIRTHDAY COLLAGE — every unused archive image becomes the backdrop. */
+.birthday{position:relative!important;isolation:isolate!important;overflow:hidden!important;background:#07090d!important}
+.birthday:before{content:"";position:absolute;inset:0;z-index:0;background:#07090d!important;opacity:1!important;transform:none!important}
+.birthday:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(4,6,10,.83) 0%,rgba(4,6,10,.58) 48%,rgba(4,6,10,.72) 100%),linear-gradient(0deg,rgba(4,6,10,.78),transparent 27%,transparent 76%,rgba(4,6,10,.55))}
+.birthday-gallery{
+ position:absolute!important;inset:0!important;z-index:0!important;
+ display:block!important;columns:8!important;column-fill:balance!important;
+ width:100%!important;height:100%!important;min-height:0!important;
+ padding:4px 6px!important;gap:0!important;overflow:hidden!important;
+ opacity:.92;filter:saturate(1.12) contrast(1.02);
+}
+.birthday-gallery .photo{
+ display:inline-block!important;vertical-align:top!important;
+ width:100%!important;max-height:none!important;
+ margin:0 0 4px!important;padding:0!important;
+ break-inside:avoid!important;overflow:hidden!important;
+ background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;
+}
+.birthday-gallery .photo:nth-child(7n+3){width:92%!important;margin-left:4%!important}
+.birthday-gallery .photo:nth-child(9n+5){width:96%!important;margin-left:2%!important}
+.birthday-gallery .photo img{
+ display:block!important;width:100%!important;height:auto!important;
+ max-width:100%!important;max-height:var(--birthday-image-height,14vh)!important;
+ object-fit:contain!important;object-position:center!important;
+ border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;
+}
+.birthday-top,.birthday-head,.birthday-bottom{position:relative!important;z-index:3!important}
+.birthday-head{padding:clamp(7px,1.2vh,14px) clamp(8px,1.5vw,18px);background:linear-gradient(90deg,rgba(4,6,10,.88),rgba(4,6,10,.6) 68%,transparent)}
+.birthday-head h2{color:#fff!important;text-shadow:0 3px 25px #000}
+.birthday-letter p{color:#fff!important;text-shadow:0 2px 12px #000}
+.birthday-gallery .photo img{filter:saturate(1.08)}
+/* Dense natural-proportion mosaics; no artificial frames or scaled rows. */
+.collage{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:stretch!important;gap:5px!important;overflow:hidden!important}
+.collage .mosaic-row{display:flex;align-items:center;justify-content:center;gap:5px;min-height:0;flex:0 0 auto;width:100%}
+.collage .photo{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important}
+.collage .photo img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important}
+.spread[data-title="The Pihu frequency"] .copy{gap:clamp(6px,.75vh,9px)!important}
+.spread[data-title="The Pihu frequency"] .copy h2{font-size:clamp(48px,5.8vw,78px)!important;line-height:.78!important}
+.spread[data-title="The Pihu frequency"] .copy p{font-size:clamp(12px,.98vw,14px)!important;line-height:1.25!important}
+.spread[data-title="The Pihu frequency"] .copy .pull{font-size:clamp(18px,1.8vw,25px)!important;line-height:1!important}
+.end-copy{overflow:visible!important;gap:clamp(5px,.7vh,8px)!important}
+.end h2{font-size:clamp(54px,6.1vw,88px)!important;line-height:.75!important;margin:4px 0 7px!important}
+.end p{font-size:clamp(13px,1.08vw,16px)!important;line-height:1.17!important;margin:0!important}
+.end .sign{font-size:clamp(21px,2vw,29px)!important;margin-top:3px!important}
+@media(max-width:760px){
+ .birthday-gallery{columns:5!important;padding:3px!important}
+ .birthday-gallery .photo{margin-bottom:3px!important}
+ .birthday-gallery .photo img{max-height:var(--birthday-image-height,12vh)!important}
+ .birthday-head{gap:10px}
+ .spread[data-title="The Pihu frequency"] .copy{gap:5px!important}
+ .spread[data-title="The Pihu frequency"] .copy h2{font-size:clamp(39px,9vw,58px)!important}
+ .spread[data-title="The Pihu frequency"] .copy p{font-size:clamp(10px,2.7vw,12px)!important;line-height:1.18!important}
+ .spread[data-title="The Pihu frequency"] .copy .pull{font-size:clamp(16px,4vw,21px)!important}
+ .end h2{font-size:clamp(38px,8.5vw,56px)!important}
+ .end p{font-size:clamp(10px,2.5vw,12px)!important;line-height:1.12!important}
+ .end .sign{font-size:18px!important}
+}
+
 </style>
 </head>
 <body>
@@ -854,8 +913,8 @@ document.querySelectorAll(".collage, .birthday-gallery").forEach(gallery=>{
    figure.classList.remove("is-landscape","is-portrait","is-square");
    figure.classList.add(ratio>1.2?"is-landscape":ratio<.82?"is-portrait":"is-square");
   };
-  img.addEventListener("load",setOrientation,{once:true});img.addEventListener("load",()=>setGallerySizing());
-  img.onerror=()=>{figure.remove();setGallerySizing()};
+  img.addEventListener("load",setOrientation,{once:true});img.addEventListener("load",()=>setTimeout(setGallerySizing,30));
+  img.onerror=()=>{figure.remove();setTimeout(setGallerySizing,30)};
   figure.append(img);
   if(img.complete)setOrientation();
   figure.addEventListener("click",()=>{document.getElementById("large").src=img.currentSrc||img.src;document.getElementById("lightbox").classList.add("open")});
@@ -899,58 +958,131 @@ function launchBirthdayButterflies(){
 
 
 
+
 function setGallerySizing(){
- const patterns={
-  "collage-note":[3,3],
-  "collage-frequency":[2,2],
-  "collage-rhythm":[3,3],
-  "collage-september":[3,2],
-  "collage-moods":[4,4],
-  "collage-places":[3,3],
-  "collage-story":[3,3]
- };
+ const gap=window.innerWidth<=760?4:6;
  document.querySelectorAll(".collage").forEach(g=>{
-  if(!g.clientWidth||!g.clientHeight)return;
   const photos=Array.from(g.querySelectorAll(".photo"));
-  if(!photos.length)return;
-  if(photos.some(p=>{const im=p.querySelector("img");return !im||!im.complete||!im.naturalWidth}))return;
-  let counts=[];
-  for(const [cls,pattern] of Object.entries(patterns)){if(g.classList.contains(cls)){counts=pattern.slice();break}}
-  if(!counts.length)counts=[3,3];
-  let remaining=photos.length;
-  counts=counts.map(n=>{const take=Math.min(n,remaining);remaining-=take;return take}).filter(Boolean);
-  while(remaining>0){const take=Math.min(3,remaining);counts.push(take);remaining-=take}
-  const gap=window.innerWidth<=760?3:4;
-  const rows=[];let cursor=0,totalHeight=0;
-  counts.forEach(count=>{
-   const group=photos.slice(cursor,cursor+count);cursor+=count;
-   const ratios=group.map(p=>{const im=p.querySelector("img");return im.naturalWidth/im.naturalHeight});
-   const naturalHeight=(g.clientWidth-gap*(group.length-1))/ratios.reduce((a,b)=>a+b,0);
-   rows.push({group,ratios,naturalHeight});totalHeight+=naturalHeight;
-  });
-  const available=g.clientHeight-gap*(rows.length-1);
-  const scale=Math.min(1,available/Math.max(1,totalHeight));
-  g.replaceChildren();g.style.display="flex";g.style.flexDirection="column";g.style.justifyContent="center";g.style.gap=gap+"px";
-  rows.forEach(row=>{
-   const height=row.naturalHeight*scale;
-   const wrap=document.createElement("div");wrap.className="mosaic-row";wrap.style.height=height+"px";wrap.style.gap=gap+"px";
-   row.group.forEach((photo,i)=>{
-    photo.style.width=(row.ratios[i]*height)+"px";photo.style.height=height+"px";wrap.append(photo);
+  const width=g.clientWidth,height=g.clientHeight;
+  if(!width||!height||!photos.length)return;
+  const imgs=photos.map(p=>p.querySelector("img"));
+  if(imgs.some(im=>!im||!im.complete||!im.naturalWidth||!im.naturalHeight))return;
+  const ratios=imgs.map(im=>im.naturalWidth/im.naturalHeight);
+  g.replaceChildren();
+  g.classList.remove("mosaic-squares","mosaic-three-blocks");
+  g.style.display="flex";g.style.flexDirection="column";g.style.justifyContent="center";g.style.alignItems="stretch";g.style.gap=gap+"px";
+
+  // Four near-square photographs make a proper 2 × 2 block.
+  if(photos.length===4&&ratios.every(r=>r>.84&&r<1.18)){
+   const tile=Math.min((width-gap)/2,(height-gap)/2);
+   g.classList.add("mosaic-squares");
+   g.style.display="grid";
+   g.style.gridTemplateColumns="repeat(2,"+tile+"px)";
+   g.style.gridTemplateRows="repeat(2,"+tile+"px)";
+   g.style.justifyContent="center";
+   g.style.alignContent="center";
+   g.style.gap=gap+"px";
+   photos.forEach((p,i)=>{
+    p.style.width=tile+"px";p.style.height=tile+"px";
+    const im=p.querySelector("img");im.style.width="100%";im.style.height="100%";
+    g.append(p);
    });
-   g.append(wrap);
+   return;
+  }
+
+  // Three-photo building block: a portrait gets the tall side; two square
+  // pictures stack beside it. A landscape sits above its two square partners.
+  if(photos.length===3){
+   const portrait=ratios.findIndex(r=>r<.82);
+   const landscape=ratios.findIndex(r=>r>1.35);
+   if(portrait>=0&&ratios.filter(r=>r>.82&&r<1.18).length===2){
+    const blockH=(height-gap)/2, square=blockH, portraitW=Math.min(blockH*ratios[portrait],width-square-gap);
+    g.classList.add("mosaic-three-blocks");
+    g.style.display="grid";g.style.gridTemplateColumns=portraitW+"px "+square+"px";
+    g.style.gridTemplateRows="repeat(2,"+blockH+"px)";g.style.justifyContent="center";g.style.alignContent="center";
+    photos.forEach((p,i)=>{
+     const im=p.querySelector("img");
+     if(i===portrait){p.style.gridColumn="1";p.style.gridRow="1 / 3";p.style.width=portraitW+"px";p.style.height=height+"px";im.style.width="100%";im.style.height="100%";}
+     else{const row=i<portrait?1:2;p.style.gridColumn="2";p.style.gridRow=String(row);p.style.width=square+"px";p.style.height=blockH+"px";im.style.width="100%";im.style.height="100%";}
+     g.append(p);
+    });
+    return;
+   }
+   if(landscape>=0&&ratios.filter(r=>r>.82&&r<1.18).length===2){
+    const blockH=(height-gap)/2,square=blockH;
+    const landscapeH=Math.min(blockH,width/ratios[landscape]);
+    g.classList.add("mosaic-three-blocks");
+    g.style.display="grid";g.style.gridTemplateColumns="repeat(2,minmax(0,1fr))";g.style.gridTemplateRows=blockH+"px "+blockH+"px";g.style.justifyContent="center";g.style.alignContent="center";
+    photos.forEach((p,i)=>{
+     const im=p.querySelector("img");
+     if(i===landscape){p.style.gridColumn="1 / 3";p.style.gridRow="1";p.style.width="100%";p.style.height=blockH+"px";}
+     else{let row=i<landscape?2:2;p.style.gridColumn=i===0?"1":"2";p.style.gridRow=String(row);p.style.width="100%";p.style.height=blockH+"px";}
+     im.style.width="100%";im.style.height="100%";g.append(p);
+    });
+    return;
+   }
+  }
+
+  // Search for a natural-ratio row partition that fits the page height.
+  // Every chosen row uses the full available width; rows are never shrunk
+  // horizontally to force them into the page.
+  const preferredRows=Math.max(1,Math.ceil(photos.length/3));
+  let best=null;
+  function search(start,groups,usedHeight){
+   if(start===photos.length){
+    const total=usedHeight+gap*(groups.length-1);
+    if(total<=height+0.5){
+     const rowPenalty=Math.abs(groups.length-preferredRows)*0.002;
+     const score=total-rowPenalty;
+     if(!best||score>best.score)best={groups:groups.map(x=>x.slice()),score,total};
+    }
+    return;
+   }
+   const remaining=photos.length-start;
+   for(let count=1;count<=Math.min(4,remaining);count++){
+    const groupRatios=ratios.slice(start,start+count);
+    const naturalHeight=(width-gap*(count-1))/groupRatios.reduce((a,b)=>a+b,0);
+    if(usedHeight+naturalHeight>height+1)continue;
+    search(start+count,[...groups,Array.from({length:count},(_,i)=>start+i)],usedHeight+naturalHeight);
+   }
+  }
+  search(0,[],0);
+  if(!best){
+   const naturalHeight=(width-gap*(photos.length-1))/ratios.reduce((a,b)=>a+b,0);
+   best={groups:[photos.map((_,i)=>i)],score:naturalHeight,total:naturalHeight};
+  }
+  best.groups.forEach(indices=>{
+   const sum=indices.reduce((total,i)=>total+ratios[i],0);
+   const rowHeight=(width-gap*(indices.length-1))/sum;
+   const row=document.createElement("div");
+   row.className="mosaic-row";row.style.height=rowHeight+"px";row.style.width="100%";
+   row.style.display="flex";row.style.alignItems="center";row.style.justifyContent="center";row.style.gap=gap+"px";
+   indices.forEach(i=>{
+    const p=photos[i],im=p.querySelector("img");
+    const tileWidth=ratios[i]*rowHeight;
+    p.style.width=tileWidth+"px";p.style.height=rowHeight+"px";p.style.flex="0 0 "+tileWidth+"px";
+    im.style.width="100%";im.style.height="100%";im.style.objectFit="contain";
+    row.append(p);
+   });
+   g.append(row);
   });
  });
+
+ // The birthday archive is a true full-page image wall. It sits behind the
+ // greeting, not in a narrow strip below the copy.
  const bg=document.querySelector(".birthday-gallery");
  if(bg&&bg.clientWidth&&bg.clientHeight){
   const photos=Array.from(bg.querySelectorAll(".photo"));
   bg.style.columnCount=window.innerWidth<=760?5:8;
+  bg.style.columnGap=window.innerWidth<=760?"3px":"5px";
   const perColumn=Math.ceil(photos.length/(window.innerWidth<=760?5:8))||1;
-  const cap=Math.max(42,Math.floor(bg.clientHeight/perColumn*.9));
+  const cap=Math.max(72,Math.floor(bg.clientHeight/perColumn*.96));
   bg.style.setProperty("--birthday-image-height",cap+"px");
-  photos.forEach(photo=>{
-   photo.style.display="inline-block";photo.style.width="100%";
+  photos.forEach((photo,i)=>{
    const img=photo.querySelector("img");
-   if(img){img.style.width="100%";img.style.height="auto";img.style.maxHeight=cap+"px"}
+   photo.style.display="inline-block";photo.style.width=(i%7===2?"92%":"100%");
+   photo.style.marginLeft=i%7===2?"4%":"0";
+   img.style.width="100%";img.style.height="auto";img.style.maxHeight=cap+"px";
   });
  }
 }
@@ -972,7 +1104,7 @@ function show(n){
  incoming.classList.remove("active");
  void incoming.offsetWidth;
  incoming.classList.add("active");
- window.setTimeout(setGallerySizing,30);
+ window.setTimeout(setGallerySizing,80);
  if(incoming.classList.contains("birthday"))launchBirthdayButterflies();
  updateNav();
  window.setTimeout(()=>{changing=false},300);
