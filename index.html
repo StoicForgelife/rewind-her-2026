@@ -567,6 +567,65 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
  .wifey-note{font-size:15px;margin-top:4px}
 }
 
+
+/* FINAL ART DIRECTION: tightly joined, natural-ratio photo mosaics. */
+.collage{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:stretch!important;gap:4px!important;width:100%!important;height:min(72vh,660px)!important;min-height:0!important;overflow:hidden!important}
+.collage .mosaic-row{display:flex;align-items:center;justify-content:center;width:100%;min-height:0;flex:0 0 auto;gap:4px}
+.collage .photo{display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;margin:0!important;padding:0!important;min-width:0!important;min-height:0!important;max-height:none!important;overflow:hidden!important;background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important}
+.collage .photo img{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important}
+.spread[data-title="The Pihu frequency"] .copy{gap:clamp(8px,1.05vh,12px)!important;max-height:100%;justify-content:center}
+.spread[data-title="The Pihu frequency"] .copy h2{font-size:clamp(55px,6.4vw,88px)!important;line-height:.8!important}
+.spread[data-title="The Pihu frequency"] .copy p{font-size:clamp(13px,1.05vw,15px)!important;line-height:1.36!important}
+.spread[data-title="The Pihu frequency"] .copy .pull{font-size:clamp(21px,2.1vw,29px)!important;line-height:1.04!important}
+
+/* Cinematic finale: a low-contrast full-bleed memory behind a three-photo composition. */
+.end{padding:clamp(12px,1.8vh,22px) clamp(20px,4vw,62px)!important}
+.end:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(7,9,13,.12),rgba(7,9,13,.88) 54%,#07090d 100%),url("assets/Snapchat-1659831405.jpg") center 42%/cover no-repeat;opacity:.32;filter:saturate(.78);transform:scale(1.025);pointer-events:none}
+.end-layout{position:relative;z-index:1;height:100%!important;min-height:0!important;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)!important;gap:clamp(18px,2.6vw,38px)!important;align-items:center!important}
+.end-collage{height:100%!important;max-height:100%!important;min-height:0!important;width:100%;display:grid!important;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;grid-template-rows:1fr 1fr!important;gap:clamp(5px,.55vw,8px)!important;align-items:center!important;align-self:center!important}
+.end-shot{margin:0!important;min-width:0!important;min-height:0!important;display:flex!important;justify-content:center!important;align-items:center!important;overflow:hidden!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.end-shot.main-memory{grid-column:1!important;grid-row:1 / 3!important}
+.end-shot.landscape-memory{grid-column:2!important}
+.end-shot img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important}
+.end-copy{max-width:700px!important;min-width:0!important;min-height:0!important;max-height:100%!important;overflow:visible!important;display:flex!important;flex-direction:column!important;justify-content:center!important;gap:clamp(6px,.95vh,10px)!important}
+.end h2{font-size:clamp(58px,6.4vw,92px)!important;line-height:.77!important;margin:5px 0 8px!important}
+.end p{font-size:clamp(14px,1.17vw,17px)!important;line-height:1.2!important;margin:0!important}
+.end .sign{font-size:clamp(22px,2.2vw,31px)!important;margin-top:4px!important}
+
+/* Birthday finale: no grid cells, frames or spreadsheet look. */
+.birthday{position:relative;isolation:isolate;overflow:hidden!important;background:#07090d!important}
+.birthday:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,9,13,.72),rgba(7,9,13,.42) 55%,rgba(7,9,13,.78)),url("assets/Snapchat-1659831405.jpg") center 40%/cover no-repeat;opacity:.46;filter:saturate(.78);transform:scale(1.025)}
+.birthday-top,.birthday-head,.birthday-gallery,.birthday-bottom{position:relative;z-index:1}
+.birthday-gallery{display:block!important;flex:1 1 auto!important;min-height:0!important;height:auto!important;width:100%!important;columns:8;column-gap:4px;column-fill:balance;overflow:hidden!important}
+.birthday-gallery .photo{display:inline-block!important;vertical-align:top;width:100%!important;max-height:none!important;padding:0!important;margin:0 0 4px!important;background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;break-inside:avoid!important;overflow:hidden!important}
+.birthday-gallery .photo:nth-child(5n+2){width:88%!important;margin-left:6%!important}
+.birthday-gallery .photo:nth-child(7n+4){width:92%!important;margin-left:4%!important}
+.birthday-gallery .photo img{display:block!important;width:100%!important;height:auto!important;max-width:100%!important;max-height:var(--birthday-image-height,10vh)!important;object-fit:contain!important;object-position:center!important;border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important}
+@media(max-width:760px){
+ .collage{height:100%!important;gap:3px!important}
+ .collage .mosaic-row{gap:3px}
+ .spread[data-title="The Pihu frequency"] .copy{gap:6px!important}
+ .spread[data-title="The Pihu frequency"] .copy h2{font-size:clamp(43px,10vw,62px)!important}
+ .spread[data-title="The Pihu frequency"] .copy p{font-size:clamp(11px,2.9vw,13px)!important;line-height:1.27!important}
+ .spread[data-title="The Pihu frequency"] .copy .pull{font-size:clamp(18px,4.5vw,23px)!important}
+ .end{padding:10px 13px!important}
+ .end-layout{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important;gap:8px!important}
+ .end-collage{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;height:100%!important}
+ .end-copy{gap:5px!important}
+ .end h2{font-size:clamp(40px,9.2vw,60px)!important;margin:4px 0 6px!important}
+ .end p{font-size:clamp(10px,2.65vw,13px)!important;line-height:1.15!important}
+ .end .sign{font-size:19px!important}
+ .birthday-gallery{columns:5!important;column-gap:3px!important}
+ .birthday-gallery .photo{margin-bottom:3px!important}
+ .birthday-gallery .photo img{max-height:var(--birthday-image-height,7vh)!important}
+}
+@media(max-width:390px){
+ .end-layout{grid-template-columns:.76fr 1.24fr!important}
+ .end h2{font-size:39px!important}
+ .end p{font-size:10px!important}
+ .end .sign{font-size:17px!important}
+}
+
 </style>
 </head>
 <body>
@@ -639,8 +698,7 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
   <p>Doja Cat energy one day, Lana Del Rey daydreams the next. A little main-character confidence, a little softness, and a hundred moods in between. You somehow make every version feel completely you.</p>
   <p>Brownie missions, momos, masala dosa, ice cream, pizza and Bingo Mad Angles. When a craving arrives while we're apart, Blinkit becomes our tiny rescue plan.</p>
   <p>Your free-time schedule is basically reels, talking to me, finding something good to eat, and sleeping like it's a competitive sport. And whether you're all dressed up or just being yourself, you never need to try hard to be beautiful.</p>
-  <div class="honourable">HONOURABLE MENTION <span>“ONE DOSA ONLY.”</span></div>
-  <div class="pull">The appetite has big plans. The dosa has other plans.</div>
+  <div class="pull">A little Doja confidence, a little Lana daydream — and every version unmistakably you.</div>
  </div>
  <div class="collage collage-note" data-photos="12541426,1658333250,1046483623,1573743626"></div>
 </section>
@@ -712,10 +770,10 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
   <div class="end-copy">
    <div class="section-no">09 / THE PART THAT STAYS</div>
    <h2>Still my<br>favourite.<em>And it's still you.</em></h2>
-   <p>I love the loud, silly version of us, and the quiet one too — the long drives, the shared food, the comfortable silences, and the tiny moments nobody else would think to save.</p>
-   <p>I love your sleepy Eepy Cat side, your dramatic side, your kind heart, and the way you can make an ordinary day feel special.</p>
-   <p>I know I haven't always got everything right. I'm learning to listen better, understand sooner and love you more thoughtfully. I want you to feel heard, wanted and celebrated — on ordinary days too.</p>
-   <p>Nearly five years in, you still give me butterflies. Still my favourite person. Still my favourite place to land.</p>
+   <p>I love our loud, silly days and our quiet ones — the drives, shared food, comfortable silences, and tiny moments nobody else would think to save.</p>
+   <p>Your sleepy Eepy Cat naps, dramatic moods and kind heart are all part of the girl I adore.</p>
+   <p>I know I can listen better and love more thoughtfully. I'm learning, and I want you to feel heard, wanted and celebrated — on ordinary days too.</p>
+   <p>Nearly five years in, you're still the person I look for first. Still my favourite story. Still my favourite place to land.</p>
    <div class="sign">Always your Vaibhav. ♡</div>
   </div>
  </div>
@@ -796,8 +854,8 @@ document.querySelectorAll(".collage, .birthday-gallery").forEach(gallery=>{
    figure.classList.remove("is-landscape","is-portrait","is-square");
    figure.classList.add(ratio>1.2?"is-landscape":ratio<.82?"is-portrait":"is-square");
   };
-  img.addEventListener("load",setOrientation,{once:true});
-  img.onerror=()=>figure.remove();
+  img.addEventListener("load",setOrientation,{once:true});img.addEventListener("load",()=>setGallerySizing());
+  img.onerror=()=>{figure.remove();setGallerySizing()};
   figure.append(img);
   if(img.complete)setOrientation();
   figure.addEventListener("click",()=>{document.getElementById("large").src=img.currentSrc||img.src;document.getElementById("lightbox").classList.add("open")});
@@ -840,19 +898,59 @@ function launchBirthdayButterflies(){
 }
 
 
+
 function setGallerySizing(){
+ const patterns={
+  "collage-note":[2,2,2],
+  "collage-rhythm":[3,3],
+  "collage-september":[2,3],
+  "collage-moods":[3,3,2],
+  "collage-places":[2,2,2],
+  "collage-story":[3,3]
+ };
  document.querySelectorAll(".collage").forEach(g=>{
-  const cols=window.innerWidth<=760?2:3;
-  const perCol=Math.ceil(g.children.length/cols)||1;
-  const usable=g.clientHeight||window.innerHeight*.68;
-  g.style.setProperty("--item-max-height",Math.max(72,Math.floor(usable/perCol*.92))+"px");
+  if(!g.clientWidth||!g.clientHeight)return;
+  const photos=Array.from(g.querySelectorAll(".photo"));
+  if(!photos.length)return;
+  if(photos.some(p=>{const im=p.querySelector("img");return !im||!im.complete||!im.naturalWidth}))return;
+  let counts=[];
+  for(const [cls,pattern] of Object.entries(patterns)){if(g.classList.contains(cls)){counts=pattern.slice();break}}
+  if(!counts.length)counts=[3,3];
+  let remaining=photos.length;
+  counts=counts.map(n=>{const take=Math.min(n,remaining);remaining-=take;return take}).filter(Boolean);
+  while(remaining>0){const take=Math.min(3,remaining);counts.push(take);remaining-=take}
+  const gap=window.innerWidth<=760?3:4;
+  const rows=[];let cursor=0,totalHeight=0;
+  counts.forEach(count=>{
+   const group=photos.slice(cursor,cursor+count);cursor+=count;
+   const ratios=group.map(p=>{const im=p.querySelector("img");return im.naturalWidth/im.naturalHeight});
+   const naturalHeight=(g.clientWidth-gap*(group.length-1))/ratios.reduce((a,b)=>a+b,0);
+   rows.push({group,ratios,naturalHeight});totalHeight+=naturalHeight;
+  });
+  const available=g.clientHeight-gap*(rows.length-1);
+  const scale=Math.min(1,available/Math.max(1,totalHeight));
+  g.replaceChildren();g.style.display="flex";g.style.flexDirection="column";g.style.justifyContent="center";g.style.gap=gap+"px";
+  rows.forEach(row=>{
+   const height=row.naturalHeight*scale;
+   const wrap=document.createElement("div");wrap.className="mosaic-row";wrap.style.height=height+"px";wrap.style.gap=gap+"px";
+   row.group.forEach((photo,i)=>{
+    photo.style.width=(row.ratios[i]*height)+"px";photo.style.height=height+"px";wrap.append(photo);
+   });
+   g.append(wrap);
+  });
  });
  const bg=document.querySelector(".birthday-gallery");
- if(bg){
-  const cols=window.innerWidth<=760?4:8;
-  const perCol=Math.ceil(bg.children.length/cols)||1;
-  const usable=bg.clientHeight||window.innerHeight*.44;
-  bg.style.setProperty("--birthday-image-height",Math.max(28,Math.floor(usable/perCol*.88))+"px");
+ if(bg&&bg.clientWidth&&bg.clientHeight){
+  const photos=Array.from(bg.querySelectorAll(".photo"));
+  bg.style.columnCount=window.innerWidth<=760?5:8;
+  const perColumn=Math.ceil(photos.length/(window.innerWidth<=760?5:8))||1;
+  const cap=Math.max(42,Math.floor(bg.clientHeight/perColumn*.9));
+  bg.style.setProperty("--birthday-image-height",cap+"px");
+  photos.forEach(photo=>{
+   photo.style.display="inline-block";photo.style.width="100%";
+   const img=photo.querySelector("img");
+   if(img){img.style.width="100%";img.style.height="auto";img.style.maxHeight=cap+"px"}
+  });
  }
 }
 window.addEventListener("resize",setGallerySizing);
