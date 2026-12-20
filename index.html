@@ -395,6 +395,178 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
 }
 @media(prefers-reduced-motion:reduce){.butterfly,.burst-butterfly{animation:none!important;display:none!important}}
 
+
+/* PHOTO PAGES — open-edge natural-proportion collage, no frames or cell borders. */
+.collage{
+ display:block!important;
+ height:min(74vh,690px)!important;
+ width:100%!important;
+ columns:3;
+ column-gap:clamp(7px,.8vw,12px);
+ column-fill:balance;
+ overflow:hidden!important;
+}
+.collage .photo{
+ display:inline-flex!important;
+ vertical-align:top;
+ align-items:center;
+ justify-content:center;
+ width:100%!important;
+ max-height:var(--item-max-height,32vh);
+ margin:0 0 clamp(5px,.7vh,9px)!important;
+ padding:0!important;
+ background:transparent!important;
+ border:0!important;
+ box-shadow:none!important;
+ break-inside:avoid;
+ overflow:hidden;
+}
+.collage .photo img{
+ display:block!important;
+ width:auto!important;
+ height:auto!important;
+ max-width:100%!important;
+ max-height:var(--item-max-height,32vh)!important;
+ object-fit:contain!important;
+ object-position:center!important;
+ background:transparent!important;
+ border:0!important;
+ outline:0!important;
+ box-shadow:none!important;
+}
+.end-layout{
+ height:100%!important;
+ grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;
+ gap:clamp(20px,3vw,46px)!important;
+ align-items:center!important;
+}
+.end-collage{
+ height:min(68vh,620px)!important;
+ width:100%;
+ display:grid!important;
+ grid-template-columns:.9fr 1.1fr!important;
+ grid-template-rows:1fr 1fr!important;
+ gap:clamp(7px,.8vw,12px)!important;
+ align-items:center;
+ align-self:center;
+}
+.end-shot{
+ margin:0!important;
+ min-width:0;
+ min-height:0;
+ display:flex!important;
+ justify-content:center!important;
+ align-items:center!important;
+ overflow:hidden;
+ background:transparent!important;
+ border:0!important;
+ box-shadow:none!important;
+}
+.end-shot.main-memory{grid-column:1!important;grid-row:1 / 3!important}
+.end-shot.landscape-memory{grid-column:2!important}
+.end-shot img{
+ display:block!important;
+ width:auto!important;
+ height:auto!important;
+ max-width:100%!important;
+ max-height:100%!important;
+ object-fit:contain!important;
+ object-position:center!important;
+ background:transparent!important;
+ border:0!important;
+ outline:0!important;
+ box-shadow:none!important;
+}
+.end-copy{
+ max-width:690px!important;
+ min-height:0;
+ max-height:100%;
+ overflow:hidden!important;
+ display:flex;
+ flex-direction:column;
+ gap:clamp(7px,1.15vh,12px);
+}
+.end h2{font-size:clamp(64px,7.3vw,104px)!important;line-height:.78!important;margin:8px 0 12px!important}
+.end p{font-size:clamp(15px,1.35vw,19px)!important;line-height:1.22!important;margin:0!important}
+.end .sign{font-size:clamp(23px,2.3vw,32px)!important;margin-top:5px!important}
+.birthday-gallery{
+ display:block!important;
+ flex:1 1 auto!important;
+ min-height:0!important;
+ height:auto!important;
+ width:100%!important;
+ columns:8;
+ column-gap:clamp(5px,.65vw,9px);
+ column-fill:balance;
+ overflow:hidden!important;
+}
+.birthday-gallery .photo{
+ display:inline-flex!important;
+ vertical-align:top;
+ width:100%!important;
+ max-height:var(--birthday-image-height,11vh);
+ padding:0!important;
+ margin:0 0 5px!important;
+ background:transparent!important;
+ border:0!important;
+ outline:0!important;
+ box-shadow:none!important;
+ break-inside:avoid;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
+}
+.birthday-gallery .photo img{
+ display:block!important;
+ width:auto!important;
+ height:auto!important;
+ max-width:100%!important;
+ max-height:var(--birthday-image-height,11vh)!important;
+ object-fit:contain!important;
+ object-position:center!important;
+ border:0!important;
+ outline:0!important;
+ box-shadow:none!important;
+ background:transparent!important;
+}
+.birthday-gallery .photo.is-landscape{grid-column:auto!important;grid-row:auto!important}
+.birthday-gallery .photo.is-portrait{grid-column:auto!important;grid-row:auto!important}
+.birthday-gallery .photo.is-square{grid-column:auto!important;grid-row:auto!important}
+.birthday-gallery .photo{grid-column:auto!important;grid-row:auto!important}
+.wifey-note{
+ display:inline-block;
+ margin-top:8px;
+ color:var(--lime);
+ font:italic 600 clamp(18px,1.65vw,23px) "Cormorant Garamond";
+ transform:rotate(-1.2deg);
+}
+@media(max-width:760px){
+ .collage{columns:2!important;column-gap:6px!important;height:100%!important}
+ .collage .photo{max-height:var(--item-max-height,27vh)!important}
+ .collage .photo img{max-height:var(--item-max-height,27vh)!important}
+ .end-layout{
+  grid-template-columns:1fr!important;
+  grid-template-rows:minmax(0,.82fr) minmax(0,1.18fr)!important;
+  gap:7px!important;
+ }
+ .end-collage{
+  height:auto!important;
+  grid-template-columns:.8fr 1.2fr!important;
+  grid-template-rows:1fr 1fr!important;
+  gap:5px!important;
+ }
+ .end-shot.main-memory{grid-column:1!important;grid-row:1 / 3!important}
+ .end-shot.landscape-memory{grid-column:2!important}
+ .end-copy{overflow:hidden!important;gap:5px!important}
+ .end h2{font-size:clamp(40px,9vw,62px)!important;margin:5px 0 7px!important}
+ .end p{font-size:clamp(11px,2.9vw,14px)!important;line-height:1.17!important}
+ .end .sign{font-size:20px!important}
+ .birthday-gallery{columns:4!important;column-gap:4px!important}
+ .birthday-gallery .photo{max-height:var(--birthday-image-height,7vh)!important;margin-bottom:3px!important}
+ .birthday-gallery .photo img{max-height:var(--birthday-image-height,7vh)!important}
+ .wifey-note{font-size:15px;margin-top:4px}
+}
+
 </style>
 </head>
 <body>
@@ -533,16 +705,17 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
 <section class="page end" data-title="The part that stays">
  <div class="end-layout">
   <div class="end-collage" aria-label="Three favourite photographs of us">
-   <figure class="end-shot"><img src="assets/Snapchat-165594601.jpg" alt="A playful close-up moment of Vaibhav and Pihu"></figure>
-   <figure class="end-shot"><img src="assets/Snapchat-1659831405.jpg" alt="Vaibhav and Pihu together on a hillside"></figure>
+   <figure class="end-shot main-memory"><img src="assets/Snapchat-165594601.jpg" alt="A playful close-up moment of Vaibhav and Pihu"></figure>
+   <figure class="end-shot landscape-memory"><img src="assets/Snapchat-1659831405.jpg" alt="Vaibhav and Pihu together on a hillside"></figure>
+   <figure class="end-shot landscape-memory"><img src="assets/Snapchat-1421210214.jpg" alt="Vaibhav and Pihu taking a car selfie"></figure>
   </div>
   <div class="end-copy">
    <div class="section-no">09 / THE PART THAT STAYS</div>
    <h2>Still my<br>favourite.<em>And it's still you.</em></h2>
-   <p>I love the loud, silly version of us, and the quiet one too — the long drives, the shared food, the comfortable silences, the tiny moments nobody else would think to save.</p>
-   <p>I love your sleepy Eepy Cat side, your dramatic side, your caring side, and the girl who can make me laugh when I least expect it.</p>
-   <p>I know I haven't always got everything right. There are times I should have listened first and loved you more thoughtfully. I'm learning. I want you to feel heard, wanted and celebrated — not just today, but in the ordinary days after it.</p>
-   <p>Nearly five years in, you are still the person I want to tell everything to. Still the one I look for in a crowd. Still my favourite place to land.</p>
+   <p>I love the loud, silly version of us, and the quiet one too — the long drives, the shared food, the comfortable silences, and the tiny moments nobody else would think to save.</p>
+   <p>I love your sleepy Eepy Cat side, your dramatic side, your kind heart, and the way you can make an ordinary day feel special.</p>
+   <p>I know I haven't always got everything right. I'm learning to listen better, understand sooner and love you more thoughtfully. I want you to feel heard, wanted and celebrated — on ordinary days too.</p>
+   <p>Nearly five years in, you still give me butterflies. Still my favourite person. Still my favourite place to land.</p>
    <div class="sign">Always your Vaibhav. ♡</div>
   </div>
  </div>
@@ -560,6 +733,7 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
    <p>I hope this year gives you the kind of days you want to replay: more laughter, peaceful moments, spontaneous plans, good food, and a hundred little reasons to smile.</p>
    <p>Keep being soft and stubborn, sleepy and unstoppable, dramatic and wonderfully caring. I hope you always know how loved you are — in every version, on ordinary days too.</p>
    <strong>Today is yours. All of it.</strong>
+   <div class="wifey-note">P.S. My favourite Eepy Cat. My little wifey. ♡</div>
   </div>
  </div>
  <div class="birthday-gallery" data-photos="109328883,1196957036,1371798485,1389132060,1421210214,1625065027,1885655549,1940069539,1948187720,204240852,214695784,241455923,256971976,264086017,284864014,294607750,32163929,562363471,590570892,632735973,695834214,716298579,725883345,727814324,741463850,815336844,867991316,939072823,970407254,970542885,991678258,994603165"></div>
@@ -665,6 +839,24 @@ function launchBirthdayButterflies(){
  }
 }
 
+
+function setGallerySizing(){
+ document.querySelectorAll(".collage").forEach(g=>{
+  const cols=window.innerWidth<=760?2:3;
+  const perCol=Math.ceil(g.children.length/cols)||1;
+  const usable=g.clientHeight||window.innerHeight*.68;
+  g.style.setProperty("--item-max-height",Math.max(72,Math.floor(usable/perCol*.92))+"px");
+ });
+ const bg=document.querySelector(".birthday-gallery");
+ if(bg){
+  const cols=window.innerWidth<=760?4:8;
+  const perCol=Math.ceil(bg.children.length/cols)||1;
+  const usable=bg.clientHeight||window.innerHeight*.44;
+  bg.style.setProperty("--birthday-image-height",Math.max(28,Math.floor(usable/perCol*.88))+"px");
+ }
+}
+window.addEventListener("resize",setGallerySizing);
+
 function updateNav(){
  back.disabled=index===0;
  next.textContent=index===pages.length-1?"Read again ↻":"Next page →";
@@ -730,7 +922,7 @@ function tick(){
  document.getElementById("minutes").textContent=String(minutes).padStart(2,"0");
  document.getElementById("seconds").textContent=String(seconds).padStart(2,"0");
 }
-tick();window.setInterval(tick,1000);updateNav();
+tick();window.setInterval(tick,1000);updateNav();setTimeout(setGallerySizing,0);
 </script>
 </body>
 </html>
