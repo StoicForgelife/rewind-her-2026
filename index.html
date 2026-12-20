@@ -873,6 +873,7 @@ function show(n){
  incoming.classList.remove("active");
  void incoming.offsetWidth;
  incoming.classList.add("active");
+ window.setTimeout(setGallerySizing,30);
  if(incoming.classList.contains("birthday"))launchBirthdayButterflies();
  updateNav();
  window.setTimeout(()=>{changing=false},300);
