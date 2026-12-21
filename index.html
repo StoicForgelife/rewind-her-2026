@@ -1528,33 +1528,27 @@ const enterButton=document.getElementById("enter");
 let musicStartedFromGesture=false;
 let musicAttemptInFlight=false;
 function startMusicOnFirstGesture(){
- if(musicStartedFromGesture||musicAttemptInFlight||!track.paused)return;
+ if(musicAttemptInFlight)return;
+ if(!track.paused&&!track.muted&&track.volume>0){musicStartedFromGesture=true;syncMusicControl();return;}
  musicAttemptInFlight=true;
- // Calling play() directly inside the user's first page interaction is
- // permitted by mobile browsers; no separate music-button tap is needed.
- const attempt=track.play();
- if(attempt&&typeof attempt.then==="function"){
-  attempt.then(()=>{
-   musicStartedFromGesture=true;
-   musicAttemptInFlight=false;
-   toggle.textContent="Ⅱ";
-   document.removeEventListener("pointerdown",startMusicOnFirstGesture,true);
-   document.removeEventListener("touchstart",startMusicOnFirstGesture,true);
-   document.removeEventListener("click",startMusicOnFirstGesture,true);
-  }).catch(()=>{
-   musicAttemptInFlight=false;
-   toggle.textContent="▶";
-  });
- }else{
-  musicStartedFromGesture=true;
+ const attempt=playMusic();
+ attempt.finally(()=>{
   musicAttemptInFlight=false;
-  toggle.textContent="Ⅱ";
- }
+  if(musicStartedFromGesture){
+   document.removeEventListener("pointerup",startMusicOnFirstGesture,true);
+   document.removeEventListener("touchend",startMusicOnFirstGesture,true);
+   document.removeEventListener("click",startMusicOnFirstGesture,true);
+  }
+ });
 }
-document.addEventListener("pointerdown",startMusicOnFirstGesture,{capture:true,passive:true});
-document.addEventListener("touchstart",startMusicOnFirstGesture,{capture:true,passive:true});
+document.addEventListener("pointerup",startMusicOnFirstGesture,true);
+document.addEventListener("touchend",startMusicOnFirstGesture,{capture:true,passive:true});
 document.addEventListener("click",startMusicOnFirstGesture,true);
-enterButton.addEventListener("click",()=>{playMusic();show(1)});
+enterButton.addEventListener("click",()=>{
+ // playMusic() is invoked synchronously from this trusted button action.
+ playMusic();
+ show(1);
+});
 back.addEventListener("click",()=>show(index-1));
 next.addEventListener("click",advance);
 document.addEventListener("keydown",e=>{
@@ -1563,21 +1557,62 @@ document.addEventListener("keydown",e=>{
  if(e.key==="Escape"){document.getElementById("lightbox").classList.remove("open");closeSolution()}
 });
 const track=document.getElementById("track"),toggle=document.getElementById("toggle");
-async function playMusic(){
+track.volume=1;
+track.muted=false;
+track.defaultMuted=false;
+track.preload="auto";
+track.playsInline=true;
+function syncMusicControl(){
+ const playing=!track.paused&&!track.ended;
+ toggle.textContent=playing?"Ⅱ":"▶";
+ toggle.setAttribute("aria-label",playing?"Pause soundtrack":"Play soundtrack");
+ toggle.title=playing?"Pause soundtrack":"Play soundtrack";
+ toggle.dataset.state=playing?"playing":"paused";
+}
+function playMusic(){
+ // Set audible output explicitly; some mobile browsers preserve muted media state.
+ track.muted=false;
+ track.defaultMuted=false;
+ track.volume=1;
  try{
-  await track.play();
-  toggle.textContent="Ⅱ";
-  musicStartedFromGesture=true;
-  return true;
- }catch(e){
-  toggle.textContent="▶";
-  return false;
+  const result=track.play();
+  if(result&&typeof result.then==="function"){
+   return result.then(()=>{
+    musicStartedFromGesture=true;
+    syncMusicControl();
+    return true;
+   }).catch(error=>{
+    syncMusicControl();
+    toggle.setAttribute("aria-label","Sound could not start — tap to retry");
+    toggle.title="Sound could not start — tap to retry";
+    console.warn("Birthday soundtrack playback failed:",error?.name,error?.message);
+    return false;
+   });
+  }
+  syncMusicControl();
+  return Promise.resolve(true);
+ }catch(error){
+  syncMusicControl();
+  console.warn("Birthday soundtrack playback failed:",error?.name,error?.message);
+  return Promise.resolve(false);
  }
 }
 window.addEventListener("load",()=>{playMusic()}, {once:true});
-track.addEventListener("play",()=>{toggle.textContent="Ⅱ"});
-track.addEventListener("pause",()=>{toggle.textContent="▶"});
-toggle.addEventListener("click",()=>{if(track.paused)playMusic();else{track.pause();toggle.textContent="▶"}});
+track.addEventListener("play",syncMusicControl);
+track.addEventListener("playing",syncMusicControl);
+track.addEventListener("pause",syncMusicControl);
+track.addEventListener("ended",syncMusicControl);
+track.addEventListener("volumechange",syncMusicControl);
+track.addEventListener("error",()=>{
+ syncMusicControl();
+ toggle.setAttribute("aria-label","Audio file could not be loaded");
+ toggle.title="Audio file could not be loaded";
+ console.error("Birthday soundtrack media error:",track.error?.code);
+});
+toggle.addEventListener("click",()=>{
+ if(track.paused||track.ended)playMusic();
+ else{track.pause();syncMusicControl()}
+});
 const lb=document.getElementById("lightbox");
 document.getElementById("closeLightbox").addEventListener("click",()=>lb.classList.remove("open"));
 lb.addEventListener("click",e=>{if(e.target===lb)lb.classList.remove("open")});
