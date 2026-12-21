@@ -959,9 +959,12 @@ function launchBirthdayButterflies(){
 
 
 
+
 function setGallerySizing(){
  const gap=window.innerWidth<=760?4:6;
+ const preserveAsIs=new Set(["collage-rhythm","collage-story"]); // approved More Us and Real Story spreads
  document.querySelectorAll(".collage").forEach(g=>{
+  if([...preserveAsIs].some(c=>g.classList.contains(c)))return;
   const photos=Array.from(g.querySelectorAll(".photo"));
   const width=g.clientWidth,height=g.clientHeight;
   if(!width||!height||!photos.length)return;
@@ -969,109 +972,58 @@ function setGallerySizing(){
   if(imgs.some(im=>!im||!im.complete||!im.naturalWidth||!im.naturalHeight))return;
   const ratios=imgs.map(im=>im.naturalWidth/im.naturalHeight);
   g.replaceChildren();
-  g.classList.remove("mosaic-squares","mosaic-three-blocks");
-  g.style.display="flex";g.style.flexDirection="column";g.style.justifyContent="center";g.style.alignItems="stretch";g.style.gap=gap+"px";
+  g.style.display="flex";g.style.flexDirection="column";g.style.justifyContent="center";
+  g.style.alignItems="stretch";g.style.gap=gap+"px";g.style.overflow="hidden";
 
-  // Four near-square photographs make a proper 2 × 2 block.
-  if(photos.length===4&&ratios.every(r=>r>.84&&r<1.18)){
-   const tile=Math.min((width-gap)/2,(height-gap)/2);
-   g.classList.add("mosaic-squares");
-   g.style.display="grid";
-   g.style.gridTemplateColumns="repeat(2,"+tile+"px)";
-   g.style.gridTemplateRows="repeat(2,"+tile+"px)";
-   g.style.justifyContent="center";
-   g.style.alignContent="center";
-   g.style.gap=gap+"px";
-   photos.forEach((p,i)=>{
-    p.style.width=tile+"px";p.style.height=tile+"px";
-    const im=p.querySelector("img");im.style.width="100%";im.style.height="100%";
-    g.append(p);
-   });
-   return;
-  }
-
-  // Three-photo building block: a portrait gets the tall side; two square
-  // pictures stack beside it. A landscape sits above its two square partners.
-  if(photos.length===3){
-   const portrait=ratios.findIndex(r=>r<.82);
-   const landscape=ratios.findIndex(r=>r>1.35);
-   if(portrait>=0&&ratios.filter(r=>r>.82&&r<1.18).length===2){
-    const blockH=(height-gap)/2, square=blockH, portraitW=Math.min(blockH*ratios[portrait],width-square-gap);
-    g.classList.add("mosaic-three-blocks");
-    g.style.display="grid";g.style.gridTemplateColumns=portraitW+"px "+square+"px";
-    g.style.gridTemplateRows="repeat(2,"+blockH+"px)";g.style.justifyContent="center";g.style.alignContent="center";
-    let squareIndex=0;
-    photos.forEach((p,i)=>{
-     const im=p.querySelector("img");
-     if(i===portrait){p.style.gridColumn="1";p.style.gridRow="1 / 3";p.style.width=portraitW+"px";p.style.height=height+"px";im.style.width="100%";im.style.height="100%";}
-     else{squareIndex++;p.style.gridColumn="2";p.style.gridRow=String(squareIndex);p.style.width=square+"px";p.style.height=blockH+"px";im.style.width="100%";im.style.height="100%";}
-     g.append(p);
-    });
-    return;
-   }
-   if(landscape>=0&&ratios.filter(r=>r>.82&&r<1.18).length===2){
-    const blockH=(height-gap)/2,square=blockH;
-    const landscapeH=Math.min(blockH,width/ratios[landscape]);
-    g.classList.add("mosaic-three-blocks");
-    g.style.display="grid";g.style.gridTemplateColumns="repeat(2,minmax(0,1fr))";g.style.gridTemplateRows=blockH+"px "+blockH+"px";g.style.justifyContent="center";g.style.alignContent="center";
-    let squareIndex=0;
-    photos.forEach((p,i)=>{
-     const im=p.querySelector("img");
-     if(i===landscape){p.style.gridColumn="1 / 3";p.style.gridRow="1";p.style.width="100%";p.style.height=blockH+"px";}
-     else{squareIndex++;p.style.gridColumn=String(squareIndex);p.style.gridRow="2";p.style.width="100%";p.style.height=blockH+"px";}
-     im.style.width="100%";im.style.height="100%";g.append(p);
-    });
-    return;
-   }
-  }
-
-  // Search for a natural-ratio row partition that fits the page height.
-  // Every chosen row uses the full available width; rows are never shrunk
-  // horizontally to force them into the page.
-  const preferredRows=Math.max(1,Math.ceil(photos.length/3));
+  // Find the fullest multi-row composition that fits. Each row fills the
+  // gallery width, while every tile width is derived from its real ratio.
   let best=null;
   function search(start,groups,usedHeight){
    if(start===photos.length){
+    if(groups.length<2)return;
     const total=usedHeight+gap*(groups.length-1);
     if(total<=height+0.5){
-     const rowPenalty=Math.abs(groups.length-preferredRows)*0.002;
-     const score=total-rowPenalty;
-     if(!best||score>best.score)best={groups:groups.map(x=>x.slice()),score,total};
+     const balance=groups.reduce((v,row)=>v+Math.abs(row.length-3)*.9,0);
+     const score=total-balance;
+     if(!best||score>best.score)best={groups:groups.map(row=>row.slice()),score,total};
     }
     return;
    }
-   const remaining=photos.length-start;
-   for(let count=1;count<=Math.min(4,remaining);count++){
-    const groupRatios=ratios.slice(start,start+count);
-    const naturalHeight=(width-gap*(count-1))/groupRatios.reduce((a,b)=>a+b,0);
-    if(usedHeight+naturalHeight>height+1)continue;
-    search(start+count,[...groups,Array.from({length:count},(_,i)=>start+i)],usedHeight+naturalHeight);
+   for(let count=1;count<=Math.min(4,photos.length-start);count++){
+    const sum=ratios.slice(start,start+count).reduce((a,b)=>a+b,0);
+    const rowHeight=(width-gap*(count-1))/sum;
+    if(usedHeight+rowHeight>height+1)continue;
+    search(start+count,[...groups,Array.from({length:count},(_,i)=>start+i)],usedHeight+rowHeight);
    }
   }
   search(0,[],0);
   if(!best){
-   const naturalHeight=(width-gap*(photos.length-1))/ratios.reduce((a,b)=>a+b,0);
-   best={groups:[photos.map((_,i)=>i)],score:naturalHeight,total:naturalHeight};
+   // Fallback guarantees a substantial two-row collage rather than a
+   // single tiny ribbon, with proportional images and natural contain fit.
+   const split=Math.ceil(photos.length/2);
+   best={groups:[photos.slice(0,split).map((_,i)=>i),photos.slice(split).map((_,i)=>i+split)]};
   }
   best.groups.forEach(indices=>{
-   const sum=indices.reduce((total,i)=>total+ratios[i],0);
-   const rowHeight=(width-gap*(indices.length-1))/sum;
+   const sum=indices.reduce((v,i)=>v+ratios[i],0);
+   let rowHeight=(width-gap*(indices.length-1))/sum;
    const row=document.createElement("div");
-   row.className="mosaic-row";row.style.height=rowHeight+"px";row.style.width="100%";
-   row.style.display="flex";row.style.alignItems="center";row.style.justifyContent="center";row.style.gap=gap+"px";
+   row.className="mosaic-row";
+   row.style.display="flex";row.style.alignItems="center";row.style.justifyContent="center";
+   row.style.gap=gap+"px";row.style.width="100%";
    indices.forEach(i=>{
-    const p=photos[i],im=p.querySelector("img");
+    const photo=photos[i],img=photo.querySelector("img");
     const tileWidth=ratios[i]*rowHeight;
-    p.style.width=tileWidth+"px";p.style.height=rowHeight+"px";p.style.flex="0 0 "+tileWidth+"px";
-    im.style.width="100%";im.style.height="100%";im.style.objectFit="contain";
-    row.append(p);
+    photo.style.width=tileWidth+"px";photo.style.height=rowHeight+"px";
+    photo.style.flex="0 0 "+tileWidth+"px";
+    img.style.width="100%";img.style.height="100%";img.style.objectFit="contain";
+    row.append(photo);
    });
+   row.style.height=rowHeight+"px";
    g.append(row);
   });
  });
 
- // The birthday archive is a true full-page image wall. It sits behind the
- // greeting, not in a narrow strip below the copy.
+ // Preserve the full-bleed archive wall on the final birthday page.
  const bg=document.querySelector(".birthday-gallery");
  if(bg&&bg.clientWidth&&bg.clientHeight){
   const photos=Array.from(bg.querySelectorAll(".photo"));
