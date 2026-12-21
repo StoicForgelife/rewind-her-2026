@@ -1100,6 +1100,45 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
  .birthday-bottom{font-size:7px!important;letter-spacing:.09em!important;padding-top:7px!important;margin-top:auto!important;flex:0 0 auto!important}
 }
 
+
+/* The longer personal copy stays readable on compact phone screens. */
+.personal-aside{font-size:.92em!important;line-height:1.08!important}
+.signature-aside{font:500 10px "DM Mono";letter-spacing:.06em;color:var(--lime);margin:0!important}
+.birthday-aside{color:var(--coral);font-size:9px!important;margin-top:2px!important}
+@media(max-width:760px){
+ .spread .copy{gap:5px!important}
+ .spread .copy p{font-size:clamp(10px,2.8vw,12px)!important;line-height:1.19!important}
+ .spread .copy .pull{font-size:clamp(17px,4.2vw,22px)!important;line-height:1!important;margin:1px 0!important}
+ .spread[data-title="A note for you"] .copy h2{font-size:clamp(38px,9.2vw,56px)!important}
+ .spread[data-title="A note for you"] .copy .personal-aside{font-size:clamp(16px,3.9vw,20px)!important}
+ .spread[data-title="More us, less waiting"] .copy{gap:6px!important}
+ .spread[data-title="More us, less waiting"] .copy p{font-size:clamp(10px,2.75vw,12px)!important}
+ .spread[data-title="September"] .copy{gap:5px!important}
+ .spread[data-title="September"] .copy h2{font-size:clamp(39px,9.4vw,58px)!important}
+ .spread[data-title="September"] .copy p{font-size:clamp(9.5px,2.55vw,11.5px)!important;line-height:1.14!important}
+ .spread[data-title="September"] .copy .pull{font-size:clamp(16px,3.9vw,20px)!important}
+ .spread[data-title="Every version of Pihu"] .copy{gap:5px!important}
+ .spread[data-title="Every version of Pihu"] .copy p{font-size:clamp(10px,2.7vw,12px)!important;line-height:1.17!important}
+ .spread[data-title="Every version of Pihu"] .copy .pull{font-size:clamp(16px,4vw,20px)!important}
+ .spread[data-title="The Pihu frequency"] .copy{gap:4px!important}
+ .spread[data-title="The Pihu frequency"] .copy p{font-size:clamp(9.5px,2.55vw,11.5px)!important;line-height:1.14!important}
+ .spread[data-title="The Pihu frequency"] .copy .pull{font-size:clamp(15px,3.7vw,19px)!important}
+ .spread[data-title="Places that became ours"] .copy{gap:5px!important}
+ .spread[data-title="Places that became ours"] .copy p{font-size:clamp(10px,2.65vw,12px)!important;line-height:1.16!important}
+ .spread[data-title="Places that became ours"] .copy .personal-aside{font-size:clamp(15px,3.7vw,19px)!important}
+ .spread[data-title="The real story"] .copy{gap:5px!important}
+ .spread[data-title="The real story"] .copy p{font-size:clamp(10px,2.7vw,12px)!important;line-height:1.16!important}
+ .spread[data-title="The real story"] .copy .pull{font-size:clamp(16px,3.9vw,20px)!important}
+ .signature-aside{font-size:8px!important}
+ .birthday-aside{font-size:8px!important}
+}
+@media(max-width:390px){
+ .spread[data-title="September"] .copy p,
+ .spread[data-title="The Pihu frequency"] .copy p,
+ .spread[data-title="The real story"] .copy p{font-size:9.5px!important}
+ .spread[data-title="Places that became ours"] .copy .personal-aside{font-size:14px!important}
+}
+
 </style>
 </head>
 <body>
@@ -1126,6 +1165,8 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
   <div class="pull">The best part of an ordinary day is finding you somewhere in it.</div>
   <p>It is not always a big plan. Sometimes it is a quick meet-up, a shared plate, a familiar smile, or simply getting to sit beside you for a while.</p>
   <p>I keep these moments because they look small from the outside. To me, they never were.</p>
+  <div class="pull personal-aside">I will always find an excuse to meet my Billu because “tere bin nai lagda ji mera sohneya.”</div>
+  <p class="signature-aside">My O₂. ♡</p>
  </div>
  <div class="collage collage-note" data-photos="1015303318,1039065655,1103120490,422079527,538082411,751758203"></div>
 </section>
@@ -1134,8 +1175,8 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
  <div class="copy">
   <div class="section-no">02 / MORE TIME TOGETHER</div>
   <h2>Less waiting.<br><em>More us.</em></h2>
-  <p>We went from waiting two or three months to see each other to finding little windows in the middle of life. More meet-ups, more roads, more spontaneous plans.</p>
-  <div class="pull">And sometimes, out of nowhere: “I'm here.”</div>
+  <p>We went from waiting two or three months to see each other to finding little windows in the middle of life. More meet-ups, more roads, more spontaneous plans <em>(upgrade kehte isse)</em>.</p>
+  <div class="pull">And sometimes, out of nowhere: “neeche aao ghar ke.”</div>
   <p>Me taking the detour, making the excuse, showing up near your place. Worth every bit of it.</p>
  </div>
  <div class="collage collage-rhythm" data-photos="1062836070,1338436400,1385220478,1427306449,1701894540,2067328088"></div>
@@ -1145,9 +1186,9 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
  <div class="copy">
   <div class="section-no">03 / SEPTEMBER · OUR KIND OF DAY</div>
   <h2>One month.<br><em>A whole story.</em></h2>
-  <p>The long drive to Mount View. Lunch. Sharing ice cream. A tiny pink drop landed in mine and looked suspiciously like a heart. The universe was being dramatic.</p>
-  <p>Then Ganpati lights, pandals, photos, that long hand-in-hand walk, a little drizzle, vada pav, the mall, pizza, donuts and tea on the way home.</p>
-  <div class="pull">If a day could feel like a favourite song, it was that one.</div>
+  <p>The long drive to Mount View, then post-session lunch. Sharing ice cream. A tiny pink drop landed in mine and looked suspiciously like a heart. The universe was being dramatic.</p>
+  <p>Then Bappa's festival, seeking Bappa's blessing: “humari permanent setting kardo aur ek dusre ko akal dedo jo missing hai, few extra brain cells.” Then searching for pandals, photos, that long hand-in-hand walk, a little drizzle with “bheegi hui shirt,” crazy vada pav — ki khushboo, mazaa aa gaya tha — SGS Mall, Pizza Hut, donuts and tea on the way home.</p>
+  <div class="pull">If a day could feel like a favourite song, it was that one… chalo wapas September mein.</div>
  </div>
  <div class="collage collage-september" data-photos="1349080696,293040131,869463926,2142200385,1526741508"></div>
 </section>
@@ -1159,7 +1200,7 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
   <p>Childish one minute, bossy the next. Dramatic, moody, caring, emotional, chaotic, shy, quietly confident. I have seen so many versions of you, and every one feels like my person.</p>
   <p>Formerly Panda. Currently Eepy Cat. Professional sleeper. Occasional menace. Unfairly pretty without even trying.</p>
   <div class="honourable">HONOURABLE MENTION <span>“ONE DOSA ONLY.”</span></div>
-  <div class="pull">You never have to be just one version of yourself with me.</div>
+  <div class="pull">You never have to be just one version of yourself with me. 🙏😂</div>
  </div>
  <div class="collage collage-moods" data-photos="1015303318,1103120490,1216146503,422079527,835784512,972276770"></div>
 </section>
@@ -1170,9 +1211,10 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
   <div class="section-no">05 / THE PIHU FREQUENCY</div>
   <h2>Made of<br><em>contrasts.</em></h2>
   <p>Doja Cat energy one day, Lana Del Rey daydreams the next. A little main-character confidence, a little softness, and a hundred moods in between. You somehow make every version feel completely you.</p>
-  <p>Brownie missions, momos, masala dosa, ice cream, pizza and Bingo Mad Angles. When a craving arrives while we're apart, Blinkit becomes our tiny rescue plan.</p>
+  <p>Brownie missions, Mona aunty ke momos, masala dosa (1 only), ice cream, pizza and Bingo Mad Angles. When a craving arrives while we're apart, Blinkit becomes our tiny rescue plan — aise hi spoil karta rahunga, kar lo jo karna hai.</p>
   <p>Your free-time schedule is basically reels, talking to me, finding something good to eat, and sleeping like it's a competitive sport. And whether you're all dressed up or just being yourself, you never need to try hard to be beautiful.</p>
   <div class="pull">A little Doja confidence, a little Lana daydream — and every version unmistakably you.</div>
+  <p class="signature-aside">Ye saal kam pics mile hai mujhe. ♡</p>
  </div>
  <div class="collage collage-frequency" data-photos="12541426,1658333250,1046483623,1573743626"></div>
 </section>
@@ -1219,6 +1261,7 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
   <p>Bitcoin Cafe may be gone, but the little rituals aren't. Hills, ghats, long drives, quiet corners, random food stops. Wherever we went together started feeling like our place.</p>
   <div class="pull">Some memories are better left between two people.</div>
   <p>And some places stay with us long after we have left them.</p>
+  <div class="pull personal-aside">(hume toh bas shant jagah chahiye XD baki hum dekhlenge)</div>
  </div>
  <div class="collage collage-places" data-photos="751758203,835784512,516059259,2115562444,109328883,1349080696"></div>
 </section>
@@ -1229,7 +1272,7 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
   <h2>Not every day<br><em>was easy.</em></h2>
   <p>Busy schedules. Distance. Misunderstandings and little fights — and moments when I could have listened better, understood sooner, or handled things with more care.</p>
   <p>I'm not going to pretend we got every scene right. We didn't. But we kept showing up, learning each other, and finding our way back. I know I have things to do better, and I want to keep doing that work.</p>
-  <div class="pull">The real story is choosing to understand each other, again.</div>
+  <div class="pull">The real story is choosing to understand each other, again. 🔫</div>
  </div>
  <div class="collage collage-story" data-photos="1427306449,1612574934,1866113325,1999339071,2039570887,2091954290"></div>
 </section>
@@ -1266,6 +1309,7 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
    <p>Keep being soft and stubborn, sleepy and unstoppable, dramatic and wonderfully caring. I hope you always know how loved you are — in every version, on ordinary days too.</p>
    <p>Here's to more long drives, more favourite songs, more quiet corners, and ordinary days that somehow become our best memories.</p>
    <strong>Today is yours. All of it.</strong>
+   <div class="signature-aside birthday-aside">(baki samne aake kahenge)</div>
    <div class="wifey-note">P.S. My favourite Eepy Cat. My little wifey. ♡</div>
   </div>
  </div>
