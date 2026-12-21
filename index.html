@@ -990,6 +990,116 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
   .birthday-gallery{columns:4!important;column-count:4!important}
 }
 
+
+/* PORTRAIT DEVICE LAYOUT — independent of the browser's reported CSS width. */
+@media (orientation:portrait) and (max-width:1100px){
+ /* COVER: one full-width, original-ratio hero image; no tall empty frame. */
+ .cover{padding:clamp(9px,1.5vh,15px) clamp(13px,3vw,22px) 10px!important;gap:4px!important}
+ .cover-top{font-size:8px!important;padding-bottom:8px!important}
+ .cover-main{
+  display:flex!important;flex:1 1 auto!important;min-height:0!important;
+  flex-direction:column!important;justify-content:center!important;align-items:stretch!important;
+  gap:clamp(9px,1.3vh,14px)!important;padding:8px 0!important
+ }
+ .cover-photo{
+  order:-1!important;display:block!important;width:100%!important;height:auto!important;
+  aspect-ratio:16/9!important;max-height:31vh!important;min-height:0!important;
+  flex:0 0 auto!important;align-self:stretch!important
+ }
+ .cover-photo img{width:100%!important;height:100%!important;object-fit:contain!important}
+ .cover-photo:after{border:0!important}
+ .cover-copy{order:1!important;width:100%!important;flex:0 0 auto!important}
+ .cover .kicker{font-size:9px!important;line-height:1.3!important;letter-spacing:.13em!important}
+ .cover h1{font-size:clamp(58px,12vw,84px)!important;line-height:.78!important;margin:6px 0 0!important}
+ .cover h1 em{font-size:clamp(34px,7.5vw,49px)!important;line-height:.91!important;margin-top:7px!important}
+ .cover-line{font-size:clamp(18px,4.7vw,25px)!important;line-height:1.04!important;margin:9px 0 0!important;max-width:100%!important}
+ .cover-bottom{padding-top:7px!important;gap:6px!important;font-size:7px!important}
+ .cover-bottom button{padding:10px 11px!important;font-size:8px!important}
+
+ /* STILL MY FAVOURITE: a large portrait paired with two full-width landscapes,
+    followed by the letter across the entire phone screen. */
+ .end{padding:10px clamp(12px,3vw,18px)!important;align-items:stretch!important;overflow:hidden!important}
+ .end-layout{
+  display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+  align-items:stretch!important;width:100%!important;height:100%!important;min-height:0!important;
+  gap:clamp(8px,1.2vh,13px)!important
+ }
+ .end-collage{
+  display:grid!important;flex:0 0 auto!important;width:100%!important;
+  height:clamp(235px,34vh,390px)!important;max-height:36vh!important;min-height:0!important;
+  grid-template-columns:minmax(0,.30fr) minmax(0,.70fr)!important;
+  grid-template-rows:repeat(2,minmax(0,1fr))!important;
+  gap:5px!important;align-items:stretch!important;justify-content:stretch!important
+ }
+ .end-shot{display:flex!important;min-width:0!important;min-height:0!important;margin:0!important;
+  align-items:center!important;justify-content:center!important;overflow:hidden!important}
+ .end-shot.main-memory{grid-column:1!important;grid-row:1 / 3!important}
+ .end-shot.landscape-memory{grid-column:2!important;grid-row:auto!important}
+ .end-shot img{
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:100%!important;max-height:100%!important;
+  object-fit:contain!important;object-position:center!important
+ }
+ .end-copy{
+  display:flex!important;flex:1 1 auto!important;min-height:0!important;max-height:none!important;
+  width:100%!important;max-width:none!important;overflow:hidden!important;
+  flex-direction:column!important;justify-content:center!important;
+  gap:clamp(5px,.75vh,8px)!important;padding:0 1px 2px!important
+ }
+ .end-copy .section-no{font-size:8px!important;letter-spacing:.14em!important}
+ .end h2{font-size:clamp(43px,9.6vw,68px)!important;line-height:.76!important;margin:3px 0 5px!important}
+ .end h2 em{font-size:.72em!important;line-height:.92!important;margin-top:6px!important}
+ .end p{font-size:clamp(12px,2.9vw,15px)!important;line-height:1.16!important;margin:0!important}
+ .end .sign{font-size:clamp(20px,4.9vw,27px)!important;line-height:1!important;margin-top:3px!important}
+
+ /* BIRTHDAY: larger stacked greeting and full-width personal note, with the
+    complete photo archive still forming the full-page collage behind it. */
+ .birthday{
+  padding:clamp(9px,1.4vh,14px) clamp(12px,3vw,20px) 9px!important;
+  display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+  gap:clamp(7px,1.1vh,11px)!important;min-height:0!important
+ }
+ .birthday-top{font-size:8px!important;letter-spacing:.11em!important;flex:0 0 auto!important}
+ .birthday-head{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  flex:0 0 auto!important;gap:clamp(8px,1.1vh,12px)!important;
+  padding:clamp(8px,1.2vh,13px) clamp(8px,2vw,14px)!important;
+  background:linear-gradient(180deg,rgba(4,6,10,.93),rgba(4,6,10,.78))!important
+ }
+ .birthday-kicker{font-size:8px!important;line-height:1.25!important;letter-spacing:.13em!important;margin-bottom:5px!important}
+ .birthday-head h2{font-size:clamp(58px,12.5vw,86px)!important;line-height:.77!important;letter-spacing:-.04em!important}
+ .birthday-head h2 em{font-size:.72em!important;line-height:.92!important;margin-top:5px!important}
+ .birthday-letter{max-width:none!important;width:100%!important;min-width:0!important;padding:0!important}
+ .birthday-letter p{font-size:clamp(13px,3.2vw,16px)!important;line-height:1.2!important;margin:0 0 6px!important}
+ .birthday-letter strong{font-size:8px!important;letter-spacing:.11em!important;line-height:1.2!important;margin-top:3px!important}
+ .wifey-note{font-size:clamp(18px,4.3vw,24px)!important;line-height:1.05!important;margin-top:5px!important}
+ .birthday-gallery{
+  position:absolute!important;inset:0!important;z-index:0!important;
+  display:block!important;columns:4!important;column-count:4!important;
+  column-gap:3px!important;column-fill:balance!important;
+  width:100%!important;height:100%!important;min-height:0!important;
+  padding:3px!important;overflow:hidden!important;
+  opacity:.94!important;filter:saturate(1.2) contrast(1.04) brightness(.98)!important
+ }
+ .birthday-gallery .photo{
+  display:inline-block!important;vertical-align:top!important;width:100%!important;
+  max-height:none!important;margin:0 0 4px!important;margin-left:0!important;padding:0!important;
+  break-inside:avoid!important;overflow:hidden!important;border:0!important;outline:0!important;
+  background:transparent!important;box-shadow:none!important
+ }
+ .birthday-gallery .photo:nth-child(7n+3),.birthday-gallery .photo:nth-child(9n+5){width:100%!important;margin-left:0!important}
+ .birthday-gallery .photo img{
+  display:block!important;width:100%!important;height:auto!important;max-width:100%!important;
+  max-height:var(--birthday-image-height,17vh)!important;object-fit:contain!important;
+  object-position:center!important;border:0!important;outline:0!important;box-shadow:none!important;
+  background:transparent!important
+ }
+ .birthday:after{
+  background:linear-gradient(180deg,rgba(4,6,10,.42) 0%,rgba(4,6,10,.25) 48%,rgba(4,6,10,.48) 100%)!important
+ }
+ .birthday-bottom{font-size:7px!important;letter-spacing:.09em!important;padding-top:7px!important;margin-top:auto!important;flex:0 0 auto!important}
+}
+
 </style>
 </head>
 <body>
@@ -1154,6 +1264,7 @@ button:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
   <div class="birthday-letter">
    <p>I hope this year gives you the kind of days you want to replay: more laughter, peaceful moments, spontaneous plans, good food, and a hundred little reasons to smile.</p>
    <p>Keep being soft and stubborn, sleepy and unstoppable, dramatic and wonderfully caring. I hope you always know how loved you are — in every version, on ordinary days too.</p>
+   <p>Here's to more long drives, more favourite songs, more quiet corners, and ordinary days that somehow become our best memories.</p>
    <strong>Today is yours. All of it.</strong>
    <div class="wifey-note">P.S. My favourite Eepy Cat. My little wifey. ♡</div>
   </div>
