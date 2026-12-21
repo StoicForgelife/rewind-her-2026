@@ -1525,7 +1525,35 @@ function show(n){
 }
 function advance(){show(index===pages.length-1?0:index+1)}
 const enterButton=document.getElementById("enter");
-document.querySelector(".cover").addEventListener("pointerdown",()=>{if(track.paused)playMusic()},{once:true});
+let musicStartedFromGesture=false;
+let musicAttemptInFlight=false;
+function startMusicOnFirstGesture(){
+ if(musicStartedFromGesture||musicAttemptInFlight||!track.paused)return;
+ musicAttemptInFlight=true;
+ // Calling play() directly inside the user's first page interaction is
+ // permitted by mobile browsers; no separate music-button tap is needed.
+ const attempt=track.play();
+ if(attempt&&typeof attempt.then==="function"){
+  attempt.then(()=>{
+   musicStartedFromGesture=true;
+   musicAttemptInFlight=false;
+   toggle.textContent="Ⅱ";
+   document.removeEventListener("pointerdown",startMusicOnFirstGesture,true);
+   document.removeEventListener("touchstart",startMusicOnFirstGesture,true);
+   document.removeEventListener("click",startMusicOnFirstGesture,true);
+  }).catch(()=>{
+   musicAttemptInFlight=false;
+   toggle.textContent="▶";
+  });
+ }else{
+  musicStartedFromGesture=true;
+  musicAttemptInFlight=false;
+  toggle.textContent="Ⅱ";
+ }
+}
+document.addEventListener("pointerdown",startMusicOnFirstGesture,{capture:true,passive:true});
+document.addEventListener("touchstart",startMusicOnFirstGesture,{capture:true,passive:true});
+document.addEventListener("click",startMusicOnFirstGesture,true);
 enterButton.addEventListener("click",()=>{playMusic();show(1)});
 back.addEventListener("click",()=>show(index-1));
 next.addEventListener("click",advance);
@@ -1535,8 +1563,20 @@ document.addEventListener("keydown",e=>{
  if(e.key==="Escape"){document.getElementById("lightbox").classList.remove("open");closeSolution()}
 });
 const track=document.getElementById("track"),toggle=document.getElementById("toggle");
-async function playMusic(){try{await track.play();toggle.textContent="Ⅱ";return true}catch(e){toggle.textContent="▶";return false}}
+async function playMusic(){
+ try{
+  await track.play();
+  toggle.textContent="Ⅱ";
+  musicStartedFromGesture=true;
+  return true;
+ }catch(e){
+  toggle.textContent="▶";
+  return false;
+ }
+}
 window.addEventListener("load",()=>{playMusic()}, {once:true});
+track.addEventListener("play",()=>{toggle.textContent="Ⅱ"});
+track.addEventListener("pause",()=>{toggle.textContent="▶"});
 toggle.addEventListener("click",()=>{if(track.paused)playMusic();else{track.pause();toggle.textContent="▶"}});
 const lb=document.getElementById("lightbox");
 document.getElementById("closeLightbox").addEventListener("click",()=>lb.classList.remove("open"));
